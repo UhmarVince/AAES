@@ -20,6 +20,9 @@ class RealReachMap {
     }
 
     init() {
+        const container = document.getElementById('aaes-real-map');
+        if (!container) return;
+
         // Initialize Map centered on Philippines
         this.map = L.map('aaes-real-map', {
             center: [12.8797, 121.7740],

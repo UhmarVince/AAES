@@ -788,7 +788,7 @@
     <div id="react-root"></div>
     <script src="function.js">
     </script>
-    <script type="module" src="react-analytics.js"></script>
+    <!-- Vercel analytics loaded natively via script.js at line 31 -->
     <script src="animation.js">
     </script>
 
@@ -910,23 +910,26 @@
                 });
 
                 const list = document.getElementById('quake-list');
-                list.innerHTML = '';
+                if (list) {
+                    list.innerHTML = '';
 
-                if (Object.keys(continentTopQuakes).length === 0) {
-                    list.innerHTML = '<li>No earthquakes in the past hour.</li>';
-                }
+                    if (Object.keys(continentTopQuakes).length === 0) {
+                        list.innerHTML = '<li>No earthquakes in the past hour.</li>';
+                    }
 
-                for (const [continent, quake] of Object.entries(continentTopQuakes)) {
-                    const li = document.createElement('li');
-                    li.innerHTML = `<strong>${continent}</strong><br>
-                                    M ${quake.mag} - ${quake.place}<br>
-                                    <small>${quake.time}</small><br>
-                                    <a href="${quake.url}" target="_blank">Details</a>`;
-                    list.appendChild(li);
+                    for (const [continent, quake] of Object.entries(continentTopQuakes)) {
+                        const li = document.createElement('li');
+                        li.innerHTML = `<strong>${continent}</strong><br>
+                                        M ${quake.mag} - ${quake.place}<br>
+                                        <small>${quake.time}</small><br>
+                                        <a href="${quake.url}" target="_blank">Details</a>`;
+                        list.appendChild(li);
+                    }
                 }
             })
             .catch(error => {
-                document.getElementById('quake-list').innerHTML = 'Error loading data.';
+                const list = document.getElementById('quake-list');
+                if (list) list.innerHTML = 'Error loading data.';
                 console.error(error);
             });
 
