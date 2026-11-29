@@ -173,7 +173,7 @@
 
 .aaes-chat-input-area input:focus {
     background: rgba(255, 255, 255, 0.08);
-    border-color: var(--aaes-pink);
+    border-color: var(--aaes-blue);
 }
 
 .aaes-chat-send-btn {

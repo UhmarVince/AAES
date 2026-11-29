@@ -27,7 +27,7 @@ body{
     gap: 20px;
     font-family: Arial, Helvetica, sans-serif, monospace;
     border-bottom: solid 1.5px;
-    border-image: linear-gradient(to right, rgb(56, 169, 255), rgb(255, 25, 217)) 1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 .logo{
     padding-left: 20px;
@@ -296,7 +296,7 @@ body{
     justify-content: center;
     background-color: black;
     border-top: dashed 5px;
-    border-image: linear-gradient(to right, rgb(56, 169, 255), rgb(255, 25, 217)) 1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 @media (max-width: 900px) {
     .media1 {
@@ -359,7 +359,7 @@ body{
     border-radius: 2px;
     font-size: 30px;
     border-bottom: solid 2px;
-    border-image: linear-gradient(to right, rgb(56, 169, 255), rgb(255, 25, 217)) 1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 
 }
 .par{
@@ -482,7 +482,7 @@ body{
 #cruz{
     width: 300px;
     border-radius: 20px;
-    border-bottom: solid 2px rgb(255, 25, 217);
+    border-bottom: solid 2px rgb(56, 169, 255);
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5); /* Subtle shadow */
     transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth transition */
 }
@@ -559,8 +559,8 @@ body{
     border-radius: 20px;
     width: 200px;
     flex-grow: 4;
-    border-right: solid 2px rgb(255, 25, 217);
-    border-bottom: solid 2px rgb(255, 25, 217);
+    border-right: solid 2px rgb(56, 169, 255);
+    border-bottom: solid 2px rgb(56, 169, 255);
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5); /* Subtle shadow */
     transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth transition */
 }
@@ -579,7 +579,7 @@ body{
     font-family: Arial, Helvetica, sans-serif, monospace;
 }
 .headProf1{
-    color: rgb(255, 25, 217);
+    color: rgb(56, 169, 255);
     padding: 0;
     margin: 0;
     font-family: Arial, Helvetica, sans-serif, monospace;
@@ -591,7 +591,7 @@ body{
     margin-bottom: 0;
     padding-bottom: 0;
     border-top: solid 5px;
-    border-image: linear-gradient(to right, rgb(56, 169, 255), rgb(255, 25, 217)) 1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 @media (max-width: 900px) {
     .sixthPart {
@@ -689,7 +689,7 @@ body{
     padding: 30px;
     flex-wrap: wrap;
     border-top: solid 5px;
-    border-image: linear-gradient(to right, rgb(56, 169, 255), rgb(255, 25, 217)) 1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 @media (max-width: 900px) {
     .parent {
@@ -703,7 +703,7 @@ body{
 .engrtitle{
     font-size: 40px;
     border-bottom: solid 2px;
-    border-image: linear-gradient(to right, rgb(56, 169, 255), rgb(255, 25, 217)) 1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 .engrPic{
     color: black;

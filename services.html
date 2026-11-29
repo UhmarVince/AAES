@@ -9,7 +9,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Styles -->
     <link rel="stylesheet" href="style.css">
@@ -67,44 +67,27 @@ src="https://www.facebook.com/tr?id=2364624894027755&ev=PageView&noscript=1"
         </nav>
     </div>
 
-    <!-- --- HERO SECTION --- -->
-    <section class="hero-stats" style="padding: 150px 5% 50px;">
+    <!-- --- ARCHITECTURAL HERO SECTION --- -->
+    <section class="hero-stats" style="padding: 130px 5% 40px;">
         <div class="stats-container" style="display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 1200px; margin: 0 auto;">
-            <div class="hero-media-wrapper" style="margin-bottom: 40px; position: relative; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.5); width: 100%; max-height: 400px;">
-                <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, var(--aaes-night) 0%, transparent 50%); z-index: 1;"></div>
+            <div class="hero-media-wrapper" style="margin-bottom: 30px; position: relative; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--aaes-glass-border); width: 100%; max-height: 380px;">
+                <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, var(--aaes-night) 0%, transparent 60%); z-index: 1;"></div>
                 <img src="banner.jpg" alt="Structural Engineering Services" style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.7) contrast(1.1);">
             </div>
-            <div class="stats-header" style="max-width: 800px; z-index: 2; position: relative; margin-top: -80px; padding: 0 20px;">
-                <h1 class="gradient-text" style="font-size: clamp(2.5rem, 8vw, 4rem); margin-bottom: 20px; text-shadow: 0 4px 20px rgba(0,0,0,0.5);">Structural Engineering</h1>
-                <p style="font-size: clamp(1rem, 3vw, 1.2rem); line-height: 1.8; color: var(--aaes-white); margin-bottom: 40px; text-shadow: 0 2px 10px rgba(0,0,0,0.8);">
-                    Beyond stability, <strong>AAES</strong> integrates deeply into the design process to generate lasting value for a structure’s vision, 
-                    cost, and legacy. We go beyond traditional engineering to align with your project goals. We leverage innovation and technical 
-                    expertise to elevate both your structures and your communities.
+            <div class="stats-header" style="max-width: 850px; z-index: 2; position: relative; margin-top: -60px; padding: 0 20px;">
+                <span class="eyebrow-mono">// PRACTICE AREAS &bull; TECHNICAL CAPABILITIES</span>
+                <h1 style="font-size: clamp(2.4rem, 6vw, 3.8rem); margin-bottom: 18px; font-weight: 700; color: var(--aaes-white);">Structural Engineering Services</h1>
+                <p style="font-size: clamp(1rem, 2.5vw, 1.15rem); line-height: 1.7; color: var(--aaes-white); margin-bottom: 35px;">
+                    Beyond stability, <strong>AAES</strong> integrates deeply into the architectural design process to generate lasting structural resilience, cost optimization, and full compliance under NSCP 2015 standards.
                 </p>
                 
-                <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
-                    <style>
-                        #hero-book-btn {
-                            animation: subtle-pulse 2.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
-                            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-                            transition: all 0.3s ease;
-                            border: 1px solid var(--aaes-blue);
-                        }
-                        #hero-book-btn:hover {
-                            transform: translateY(-5px) scale(1.05);
-                            background: rgba(56, 169, 255, 0.2);
-                        }
-                    </style>
-                    <button class="glass-button" id="hero-book-btn" onclick="window.open('https://calendly.com/aceronuhmarvince/consultation-structural-engineering-services', '_blank')">
-                        <div style="display: flex;align-items: center;gap: 10px;">
-                            <img src="logo.png" id="buttonLogo" style="width: 25px;">
-                            <span>Book a Call</span>
-                        </div>
+                <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                    <button class="glass-button" onclick="window.open('https://calendly.com/aceronuhmarvince/consultation-structural-engineering-services', '_blank')">
+                        <img src="logo.png" style="width: 22px;">
+                        <span>Book a Technical Call</span>
                     </button>
-                    <button class="glass-button alt" style="background: rgba(255, 255, 255, 0.1); border: 1px solid var(--aaes-glass-border);" onclick="if(window.aaesChat) { window.aaesChat.openWithTopic('quote'); } else { window.location.href='index.html#contact-section'; }">
-                        <div style="display: flex;align-items: center;gap: 10px;">
-                            <span>Get a Quote</span>
-                        </div>
+                    <button class="glass-button" style="background: var(--aaes-surface); border-color: var(--aaes-blue);" onclick="if(window.aaesChat) { window.aaesChat.openWithTopic('quote'); } else { window.location.href='index.html#contact-section'; }">
+                        <span>Request Scope Quote</span>
                     </button>
                 </div>
             </div>
@@ -112,25 +95,25 @@ src="https://www.facebook.com/tr?id=2364624894027755&ev=PageView&noscript=1"
     </section>
 
     <!-- --- MAIN SERVICES --- -->
-    <section class="services-grid-wrapper" style="padding: 50px 5% 100px;">
-        <div class="service-cards-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto;">
+    <section class="services-grid-wrapper" style="padding: 40px 5% 90px;">
+        <div class="service-cards-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; max-width: 1200px; margin: 0 auto;">
             
             <!-- Structural Design -->
-            <div class="service-card" style="padding: 40px; text-align: left; align-items: flex-start; min-height: auto;">
-                <div class="icon-box" style="margin-bottom: 25px;">
-                    <img src="building_1412046.png" alt="Design Icon" style="width: 50px; filter: invert(1);">
+            <div class="service-card" style="padding: 36px 30px; text-align: left; align-items: flex-start; min-height: auto;">
+                <div class="icon-box" style="margin-bottom: 20px;">
+                    <img src="building_1412046.png" alt="Design Icon" style="width: 44px; filter: invert(1);">
                 </div>
-                <h3 style="font-size: 1.8rem; color: var(--aaes-white); margin-bottom: 15px;">Structural Design & Analysis</h3>
-                <p style="color: var(--aaes-gray); line-height: 1.7; margin-bottom: 25px;">
+                <h3 style="font-size: 1.5rem; color: var(--aaes-white); margin-bottom: 12px; font-weight: 600;">Structural Design & Analysis</h3>
+                <p style="color: var(--aaes-gray); line-height: 1.65; margin-bottom: 22px; font-size: 0.95rem;">
                     Complete analysis for all structural elements including foundations, slabs, beams, columns, and roofing systems. 
                     Calculations are optimized for wind and seismic loads to exceed safety requirements.
                 </p>
-                <div style="background: rgba(56, 169, 255, 0.05); border: 1px solid var(--aaes-blue); border-radius: 12px; padding: 20px; width: 100%;">
-                    <h4 style="color: var(--aaes-blue); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;">Deliverables:</h4>
-                    <ul style="color: var(--aaes-white); font-size: 0.9rem; list-style: none; padding: 0;">
-                        <li style="margin-bottom: 8px;">✔ Structural Calculation Report</li>
-                        <li style="margin-bottom: 8px;">✔ Detailed Permit and Construction Drawings</li>
-                        <li style="margin-bottom: 8px;">✔ Technical Specifications</li>
+                <div style="background: var(--aaes-surface); border: 1px solid var(--aaes-glass-border); border-left: 2px solid var(--aaes-blue); border-radius: var(--radius-sm); padding: 18px; width: 100%;">
+                    <h4 style="color: var(--aaes-blue); font-family: var(--aaes-font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">Deliverables //</h4>
+                    <ul style="color: var(--aaes-white); font-size: 0.88rem; list-style: none; padding: 0; line-height: 1.8;">
+                        <li>✔ Structural Calculation Report</li>
+                        <li>✔ Detailed Permit and Construction Drawings</li>
+                        <li>✔ Technical Specifications</li>
                     </ul>
                 </div>
 
@@ -183,12 +166,12 @@ src="https://www.facebook.com/tr?id=2364624894027755&ev=PageView&noscript=1"
                     Evaluation of structural performance for existing buildings. We identify defects, assess safety against extreme events, 
                     and provide clear recommendations for maintenance or retrofitting.
                 </p>
-                <div style="background: rgba(56, 169, 255, 0.05); border: 1px solid var(--aaes-blue); border-radius: 12px; padding: 20px; width: 100%;">
-                    <h4 style="color: var(--aaes-blue); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;">Deliverables:</h4>
-                    <ul style="color: var(--aaes-white); font-size: 0.9rem; list-style: none; padding: 0;">
-                        <li style="margin-bottom: 8px;">✔ Full Structural Audit Report</li>
-                        <li style="margin-bottom: 8px;">✔ NDT/Structural Testing Results</li>
-                        <li style="margin-bottom: 8px;">✔ Official Structural Certification</li>
+                <div style="background: var(--aaes-surface); border: 1px solid var(--aaes-glass-border); border-left: 2px solid var(--aaes-blue); border-radius: var(--radius-sm); padding: 18px; width: 100%;">
+                    <h4 style="color: var(--aaes-blue); font-family: var(--aaes-font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">Deliverables //</h4>
+                    <ul style="color: var(--aaes-white); font-size: 0.88rem; list-style: none; padding: 0; line-height: 1.8;">
+                        <li>✔ Full Structural Audit Report</li>
+                        <li>✔ NDT & Structural Testing Results</li>
+                        <li>✔ Official Structural Certification</li>
                     </ul>
                 </div>
             </div>
@@ -197,76 +180,83 @@ src="https://www.facebook.com/tr?id=2364624894027755&ev=PageView&noscript=1"
     </section>
 
     <!-- --- CASE STUDY --- -->
-    <section class="case-study" style="padding: 100px 5%; background: rgba(56, 169, 255, 0.03); border-top: 1px solid var(--aaes-glass-border); border-bottom: 1px solid var(--aaes-glass-border);">
-        <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 60px; align-items: center;">
+    <section class="case-study" style="padding: 80px 5%; background: var(--aaes-night-alt); border-top: 1px solid var(--aaes-glass-border); border-bottom: 1px solid var(--aaes-glass-border);">
+        <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 50px; align-items: center;">
             <div class="case-study-content">
-                <h4 style="color: var(--aaes-blue); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px;">Featured Case Study</h4>
-                <h2 style="color: var(--aaes-white); font-size: 2.8rem; margin-bottom: 25px; line-height: 1.2;">Supermarket Steel Warehouse Optimization</h2>
-                <p style="color: var(--aaes-gray); font-size: 1.1rem; line-height: 1.8; margin-bottom: 30px;">
+                <span class="eyebrow-mono">// FEATURED COMMODITY CASE STUDY</span>
+                <h2 style="color: var(--aaes-white); font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 20px; line-height: 1.15; font-weight: 700;">Supermarket Steel Warehouse Optimization</h2>
+                <p style="color: var(--aaes-gray); font-size: 1.05rem; line-height: 1.7; margin-bottom: 25px;">
                     For this large-scale supermarket warehouse, AAES implemented an advanced <strong>Pre-Engineered Building (PEB)</strong> design approach. 
-                    By optimizing the structural weight and frame efficiency, we achieved a massive <strong>30% reduction in total material costs</strong>.
+                    By optimizing the structural weight and frame efficiency in MIDAS Gen NX, we achieved a verified <strong>30% reduction in total material tonnage</strong>.
                 </p>
-                <div style="background: rgba(255, 255, 255, 0.05); border-left: 4px solid var(--aaes-blue); padding: 25px; border-radius: 4px;">
-                    <p style="color: var(--aaes-white); font-style: italic; font-size: 1rem; line-height: 1.6;">
-                        "While the cost-efficiency was significant, AAES made sure every element complies with stringent international and local structural codes, ensuring the facility remains ultra-safe and durable."
+                <div style="background: var(--aaes-surface); border: 1px solid var(--aaes-glass-border); border-left: 3px solid var(--aaes-blue); padding: 20px; border-radius: var(--radius-sm);">
+                    <p style="color: var(--aaes-white); font-size: 0.95rem; line-height: 1.6; margin: 0;">
+                        &ldquo;While the cost-efficiency was significant, AAES made sure every element strictly complies with NSCP 2015 codes, ensuring the facility remains fully resilient against regional typhoon forces.&rdquo;
                     </p>
                 </div>
             </div>
             <div class="case-study-image" style="position: relative;">
-                <div style="position: absolute; top: -20px; left: -20px; width: 100%; height: 100%; border: 2px solid var(--aaes-blue); border-radius: 20px; z-index: 0; opacity: 0.3;"></div>
-                <img src="SAVEMORE_01.jpg" alt="Supermarket Steel Warehouse" style="width: 100%; border-radius: 20px; position: relative; z-index: 1; box-shadow: 0 20px 40px rgba(0,0,0,0.4); display: block;">
+                <div style="background: #090b0e; border: 1px solid var(--aaes-glass-border); border-radius: var(--radius-md); padding: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                    <img src="SAVEMORE_01.jpg" alt="Supermarket Steel Warehouse" style="width: 100%; border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,0.05); display: block;">
+                </div>
             </div>
         </div>
     </section>
 
     <!-- --- STRUCTURE TYPES --- -->
-    <section style="padding: 100px 5%; background: rgba(255, 255, 255, 0.02); border-top: 1px solid var(--aaes-glass-border);">
-        <h2 style="color: var(--aaes-white); font-size: 2.5rem; text-align: center; margin-bottom: 50px;">Structures We Design</h2>
+    <section style="padding: 80px 5%; background: var(--aaes-night); border-top: 1px solid var(--aaes-glass-border);">
+        <div style="max-width: 1200px; margin: 0 auto; text-align: left; margin-bottom: 45px;">
+            <span class="eyebrow-mono">// PRACTICE TYPOLOGIES</span>
+            <h2 style="color: var(--aaes-white); font-size: clamp(2rem, 4vw, 2.5rem); font-weight: 700; margin: 0;">Structures We Design</h2>
+        </div>
         
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; max-width: 1200px; margin: 0 auto;">
             <!-- Multilevel Buildings -->
-            <div class="service-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column; min-height: auto; border-radius: 20px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--aaes-glass-border);">
-                <div style="width: 100%; height: 220px; overflow: hidden; position: relative;">
-                    <img src="MATINA OFFICE BLDG.jpg" alt="Multilevel Buildings" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
-                    <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 50%; background: linear-gradient(to top, var(--aaes-night) 0%, transparent 100%);"></div>
+            <div class="service-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column; min-height: auto; border-radius: var(--radius-md); background: var(--aaes-surface-card); border: 1px solid var(--aaes-glass-border);">
+                <div class="card-meta-bar" style="padding: 10px 16px;">
+                    <span>TYPOLOGY // 01</span>
+                    <span class="meta-software-tag">MIDAS GEN NX</span>
                 </div>
-                <div style="padding: 30px; display: flex; flex-direction: column; flex-grow: 1;">
-                    <h3 style="color: var(--aaes-white); font-size: 1.4rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
-                        <span style="color: var(--aaes-blue);">◈</span> Multilevel Buildings
-                    </h3>
-                    <p style="color: var(--aaes-gray); line-height: 1.6; font-size: 0.95rem;">
+                <div style="width: 100%; height: 210px; overflow: hidden; position: relative; border-bottom: 1px solid var(--aaes-glass-border);">
+                    <img src="MATINA OFFICE BLDG.jpg" alt="Multilevel Buildings" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+                </div>
+                <div style="padding: 24px; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 style="color: var(--aaes-white); font-size: 1.25rem; margin-bottom: 10px; font-weight: 600;">Multilevel Commercial Buildings</h3>
+                    <p style="color: var(--aaes-gray); line-height: 1.6; font-size: 0.92rem;">
                         Comprehensive structural design for mid- to high-rise commercial and office buildings. We ensure optimal load distribution, lateral stability against seismic forces, and highly efficient use of space.
                     </p>
                 </div>
             </div>
 
             <!-- Warehouse Buildings -->
-            <div class="service-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column; min-height: auto; border-radius: 20px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--aaes-glass-border);">
-                <div style="width: 100%; height: 220px; overflow: hidden; position: relative;">
-                    <img src="SAVEMORE_01.jpg" alt="Warehouse Buildings" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
-                    <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 50%; background: linear-gradient(to top, var(--aaes-night) 0%, transparent 100%);"></div>
+            <div class="service-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column; min-height: auto; border-radius: var(--radius-md); background: var(--aaes-surface-card); border: 1px solid var(--aaes-glass-border);">
+                <div class="card-meta-bar" style="padding: 10px 16px;">
+                    <span>TYPOLOGY // 02</span>
+                    <span class="meta-software-tag">MIDAS GEN NX</span>
                 </div>
-                <div style="padding: 30px; display: flex; flex-direction: column; flex-grow: 1;">
-                    <h3 style="color: var(--aaes-white); font-size: 1.4rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
-                        <span style="color: var(--aaes-blue);">◈</span> Warehouse Buildings
-                    </h3>
-                    <p style="color: var(--aaes-gray); line-height: 1.6; font-size: 0.95rem;">
+                <div style="width: 100%; height: 210px; overflow: hidden; position: relative; border-bottom: 1px solid var(--aaes-glass-border);">
+                    <img src="SAVEMORE_01.jpg" alt="Warehouse Buildings" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+                </div>
+                <div style="padding: 24px; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 style="color: var(--aaes-white); font-size: 1.25rem; margin-bottom: 10px; font-weight: 600;">Industrial Logistics & Warehouses</h3>
+                    <p style="color: var(--aaes-gray); line-height: 1.6; font-size: 0.92rem;">
                         Specialized Pre-Engineered Building (PEB) and structural steel designs for large-scale logistics centers. Focused on maximizing clear spans, speed of erection, and total cost-efficiency.
                     </p>
                 </div>
             </div>
 
             <!-- Residential Houses -->
-            <div class="service-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column; min-height: auto; border-radius: 20px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--aaes-glass-border);">
-                <div style="width: 100%; height: 220px; overflow: hidden; position: relative;">
-                    <img src="TALISAY RESIDENCE.jpg" alt="Residential Houses" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
-                    <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 50%; background: linear-gradient(to top, var(--aaes-night) 0%, transparent 100%);"></div>
+            <div class="service-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column; min-height: auto; border-radius: var(--radius-md); background: var(--aaes-surface-card); border: 1px solid var(--aaes-glass-border);">
+                <div class="card-meta-bar" style="padding: 10px 16px;">
+                    <span>TYPOLOGY // 03</span>
+                    <span class="meta-software-tag">MIDAS GEN NX</span>
                 </div>
-                <div style="padding: 30px; display: flex; flex-direction: column; flex-grow: 1;">
-                    <h3 style="color: var(--aaes-white); font-size: 1.4rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
-                        <span style="color: var(--aaes-blue);">◈</span> Residential Houses
-                    </h3>
-                    <p style="color: var(--aaes-gray); line-height: 1.6; font-size: 0.95rem;">
+                <div style="width: 100%; height: 210px; overflow: hidden; position: relative; border-bottom: 1px solid var(--aaes-glass-border);">
+                    <img src="TALISAY RESIDENCE.jpg" alt="Residential Houses" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+                </div>
+                <div style="padding: 24px; display: flex; flex-direction: column; flex-grow: 1;">
+                    <h3 style="color: var(--aaes-white); font-size: 1.25rem; margin-bottom: 10px; font-weight: 600;">Custom Residential Frameworks</h3>
+                    <p style="color: var(--aaes-gray); line-height: 1.6; font-size: 0.92rem;">
                         Safe, durable, and architecturally compliant structural frameworks for single-family homes and luxury villas. We turn your dream house into a resilient reality that lasts generations.
                     </p>
                 </div>
