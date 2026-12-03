@@ -165,7 +165,7 @@
     <div class="image-container" style="position: relative; overflow: hidden;">
         <video id="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true"
             style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none;">
-            <source src="AAES_Site_Erection_Walkthrough_Web.mp4" type="video/mp4">
+            <source src="AAES_Site_Erection_Walkthrough_Web.mp4#t=2.0" type="video/mp4">
         </video>
         <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 12, 16, 0.82) 0%, rgba(10, 12, 16, 0.55) 55%, rgba(10, 12, 16, 0.35) 100%); z-index: 1; pointer-events: none;"></div>
         <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: linear-gradient(to bottom, rgba(10, 12, 16, 0) 0%, #0a0c10 100%); z-index: 1; pointer-events: none;"></div>
@@ -173,10 +173,12 @@
             (function () {
                 const v = document.getElementById('hero-video');
                 if (!v) return;
-                v.addEventListener('loadedmetadata', function () {
-                    if (v.currentTime < 0.8) v.currentTime = 0.8;
+                const jumpToMotion = function () {
+                    if (v.currentTime < 2.0) v.currentTime = 2.0;
                     v.play().catch(function () {});
-                }, { once: true });
+                };
+                v.addEventListener('loadedmetadata', jumpToMotion, { once: true });
+                v.addEventListener('canplay', jumpToMotion, { once: true });
             })();
         </script>
 
@@ -190,20 +192,16 @@
                 <style>
                     .bw-carousel-text {
                         display: inline-block;
-                        padding: 2px 10px;
-                        margin-left: -10px;
-                        border-radius: 6px;
-                        background: linear-gradient(90deg, #ffffff 0%, #ffffff 45%, #111111 55%, #111111 100%);
+                        background: linear-gradient(110deg, #ffffff 30%, #94a3b8 48%, #ffffff 66%);
                         background-size: 220% 100%;
-                        animation: bwCarouselBg 4.5s ease-in-out infinite alternate, bwCarouselColor 4.5s ease-in-out infinite alternate;
+                        -webkit-background-clip: text;
+                        background-clip: text;
+                        color: transparent;
+                        animation: minimalShimmer 5s ease-in-out infinite;
                     }
-                    @keyframes bwCarouselBg {
-                        0%, 15% { background-position: 100% 0; }
-                        85%, 100% { background-position: 0% 0; }
-                    }
-                    @keyframes bwCarouselColor {
-                        0%, 35% { color: #ffffff; }
-                        65%, 100% { color: #0a0c10; }
+                    @keyframes minimalShimmer {
+                        0% { background-position: 100% 0; }
+                        100% { background-position: -100% 0; }
                     }
                     #hero-book-btn {
                         animation: subtle-pulse 2.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
