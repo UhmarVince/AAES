@@ -162,284 +162,46 @@
 
 
 
-    <style>
-        .peb-hero {
-            position: relative;
-            width: 100%;
-            min-height: 92vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            overflow: hidden;
-            background: #071124;
-            padding: 110px 6% 70px;
-            box-sizing: border-box;
-        }
-        .peb-hero-bg {
-            position: absolute;
-            inset: 0;
-            background: url('SAVEMORE_01.jpg') center center / cover no-repeat;
-            opacity: 0.34;
-            transform: scale(1.02);
-            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
-            z-index: 0;
-        }
-        .peb-hero:hover .peb-hero-bg {
-            transform: scale(1.06);
-            opacity: 0.42;
-        }
-        .peb-hero-overlay {
-            position: absolute;
-            inset: 0;
-            background:
-                linear-gradient(90deg, rgba(7, 17, 36, 0.94) 0%, rgba(10, 26, 56, 0.82) 52%, rgba(7, 17, 36, 0.55) 100%),
-                repeating-linear-gradient(0deg, rgba(56, 169, 255, 0.06) 0px, rgba(56, 169, 255, 0.06) 1px, transparent 1px, transparent 40px),
-                repeating-linear-gradient(90deg, rgba(56, 169, 255, 0.06) 0px, rgba(56, 169, 255, 0.06) 1px, transparent 1px, transparent 40px);
-            z-index: 1;
-            transition: opacity 0.4s ease;
-        }
-        .peb-assembly-svg {
-            position: absolute;
-            right: 3%;
-            bottom: 8%;
-            width: min(560px, 48vw);
-            height: auto;
-            z-index: 2;
-            pointer-events: none;
-            opacity: 0.85;
-            filter: drop-shadow(0 0 14px rgba(56, 169, 255, 0.25));
-            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
-        }
-        .peb-hero:hover .peb-assembly-svg {
-            transform: translateY(-6px) scale(1.02);
-            filter: drop-shadow(0 0 22px rgba(56, 169, 255, 0.45));
-        }
-        .asm-footing {
-            opacity: 0;
-            animation: asmFadeIn 0.4s ease forwards 0.15s;
-        }
-        .asm-col {
-            stroke-dasharray: 220;
-            stroke-dashoffset: 220;
-            animation: asmDraw 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.45s;
-        }
-        .asm-beam {
-            stroke-dasharray: 520;
-            stroke-dashoffset: 520;
-            animation: asmDraw 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.0s;
-        }
-        .asm-brace {
-            stroke-dasharray: 260;
-            stroke-dashoffset: 260;
-            animation: asmDraw 0.6s ease forwards 1.65s;
-        }
-        @keyframes asmDraw {
-            to { stroke-dashoffset: 0; }
-        }
-        @keyframes asmFadeIn {
-            to { opacity: 1; }
-        }
-        .peb-hero-inner {
-            position: relative;
-            z-index: 3;
-            max-width: 680px;
-        }
-        .peb-eyebrow {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 12px;
-            letter-spacing: 0.18em;
-            color: #facc15;
-            text-transform: uppercase;
-            margin-bottom: 14px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .peb-eyebrow::before {
-            content: '';
-            display: inline-block;
-            width: 28px;
-            height: 2px;
-            background: #facc15;
-        }
-        .peb-title-top {
-            font-size: clamp(22px, 3vw, 34px);
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            color: #93c5fd;
-            margin: 0 0 4px 0;
-            text-transform: uppercase;
-        }
-        .peb-title-main {
-            font-size: clamp(42px, 6vw, 72px);
-            font-weight: 800;
-            line-height: 1.02;
-            color: #ffffff;
-            margin: 0 0 20px 0;
-            letter-spacing: -0.02em;
-            text-transform: uppercase;
-        }
-        .peb-highlight {
-            display: inline-block;
-            background: #facc15;
-            color: #071124;
-            padding: 2px 14px;
-            margin-left: 6px;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-        .peb-highlight:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 24px rgba(250, 204, 21, 0.35);
-        }
-        .peb-subtext {
-            font-size: 16px;
-            line-height: 1.6;
-            color: rgba(226, 232, 240, 0.88);
-            margin: 0 0 28px 0;
-            max-width: 560px;
-        }
-        .peb-cta-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-            margin-bottom: 36px;
-        }
-        .peb-btn-primary {
-            background: #facc15;
-            color: #071124;
-            border: none;
-            padding: 14px 26px;
-            font-family: 'IBM Plex Sans', sans-serif;
-            font-weight: 700;
-            font-size: 13px;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            border-radius: 6px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-        }
-        .peb-btn-primary:hover {
-            transform: translateY(-3px);
-            background: #fde047;
-            box-shadow: 0 10px 26px rgba(250, 204, 21, 0.35);
-        }
-        .peb-btn-secondary {
-            background: rgba(15, 23, 42, 0.55);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            padding: 14px 26px;
-            font-family: 'IBM Plex Sans', sans-serif;
-            font-weight: 600;
-            font-size: 13px;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            border-radius: 6px;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-        }
-        .peb-btn-secondary:hover {
-            transform: translateY(-3px);
-            border-color: #38a9ff;
-            background: rgba(56, 169, 255, 0.16);
-        }
-        .peb-trust-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 22px;
-            padding-top: 18px;
-            border-top: 1px solid rgba(255, 255, 255, 0.14);
-        }
-        .peb-trust-item {
-            font-size: 13px;
-            color: rgba(226, 232, 240, 0.85);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: color 0.2s ease, transform 0.2s ease;
-        }
-        .peb-trust-item:hover {
-            color: #ffffff;
-            transform: translateX(3px);
-        }
-        .peb-trust-dot {
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: #facc15;
-            color: #071124;
-            font-size: 10px;
-            font-weight: 800;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-        @media (max-width: 900px) {
-            .peb-assembly-svg {
-                opacity: 0.25;
-                width: 90vw;
-                right: -10%;
-            }
-        }
-    </style>
+    <div class="image-container">
 
-    <section class="peb-hero">
-        <div class="peb-hero-bg"></div>
-        <div class="peb-hero-overlay"></div>
 
-        <!-- Animated Column & Beam Assembly Overlay -->
-        <svg class="peb-assembly-svg" viewBox="0 0 600 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <!-- Footings -->
-            <rect class="asm-footing" x="45" y="275" width="34" height="12" fill="#38a9ff" fill-opacity="0.35" stroke="#38a9ff" stroke-width="1.5"/>
-            <rect class="asm-footing" x="183" y="275" width="34" height="12" fill="#38a9ff" fill-opacity="0.35" stroke="#38a9ff" stroke-width="1.5"/>
-            <rect class="asm-footing" x="323" y="275" width="34" height="12" fill="#38a9ff" fill-opacity="0.35" stroke="#38a9ff" stroke-width="1.5"/>
-            <rect class="asm-footing" x="463" y="275" width="34" height="12" fill="#38a9ff" fill-opacity="0.35" stroke="#38a9ff" stroke-width="1.5"/>
-
-            <!-- Columns -->
-            <line class="asm-col" x1="62" y1="275" x2="62" y2="120" stroke="#93c5fd" stroke-width="3.5"/>
-            <line class="asm-col" x1="200" y1="275" x2="200" y2="120" stroke="#93c5fd" stroke-width="3.5"/>
-            <line class="asm-col" x1="340" y1="275" x2="340" y2="75" stroke="#93c5fd" stroke-width="3.5"/>
-            <line class="asm-col" x1="480" y1="275" x2="480" y2="75" stroke="#93c5fd" stroke-width="3.5"/>
-
-            <!-- Gable Rafters & Mezzanine Beams -->
-            <polyline class="asm-beam" points="62,120 131,82 200,120" stroke="#facc15" stroke-width="3.2"/>
-            <line class="asm-beam" x1="62" y1="120" x2="340" y2="120" stroke="#38a9ff" stroke-width="2.5"/>
-            <line class="asm-beam" x1="200" y1="120" x2="480" y2="120" stroke="#38a9ff" stroke-width="2.5"/>
-            <line class="asm-beam" x1="340" y1="75" x2="480" y2="75" stroke="#facc15" stroke-width="3.2"/>
-            <line class="asm-beam" x1="340" y1="175" x2="480" y2="175" stroke="#93c5fd" stroke-width="2.5"/>
-
-            <!-- X-Bracing -->
-            <line class="asm-brace" x1="62" y1="120" x2="200" y2="275" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6 4"/>
-            <line class="asm-brace" x1="200" y1="120" x2="62" y2="275" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6 4"/>
-            <line class="asm-brace" x1="340" y1="75" x2="480" y2="175" stroke="#e2e8f0" stroke-width="1.5"/>
-            <line class="asm-brace" x1="480" y1="75" x2="340" y2="175" stroke="#e2e8f0" stroke-width="1.5"/>
-        </svg>
-
-        <div class="peb-hero-inner">
-            <div class="peb-eyebrow">Structural Engineering • Philippines</div>
-            <p class="peb-title-top">Aceron Aquino</p>
-            <h1 class="peb-title-main">Built<span class="peb-highlight">Strong.</span></h1>
-            <p class="peb-subtext">
-                Precision-engineered steel and concrete structures powered by MIDAS Gen NX. From commercial complexes to residential developments, designed on time and built to last.
-            </p>
-            <div class="peb-cta-row">
-                <button class="peb-btn-primary" id="hero-book-btn"
+        <div class="another">
+            <div class="hero-glow"></div>
+            <div class="overlay-content">
+                <h2>Aceron<br>Aquino<br>Engineering<br>Services</h2>
+                <p class="hero-hook-text">
+                    Your dedicated partner for sophisticated structural engineering. Access real-time project insights, design files, and live status updates through our exclusive Client Intel Hub.
+                </p>
+                <style>
+                    #hero-book-btn {
+                        animation: subtle-pulse 2.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+                        box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+                        transition: all 0.3s ease;
+                        border: 1px solid var(--aaes-blue);
+                    }
+                    #hero-book-btn:hover {
+                        transform: translateY(-5px) scale(1.05);
+                        background: rgba(56, 169, 255, 0.2);
+                    }
+                </style>
+                <button class="glass-button" id="hero-book-btn"
                     onclick="window.open('https://calendly.com/aceronuhmarvince/consultation-structural-engineering-services', '_blank')">
-                    Book a Call →
+                    <div style="display: flex;align-items: center;gap: 10px;">
+                        <img src="logo.png" id="buttonLogo" style="width: 25px;">
+                        <span>Book a Call</span>
+                    </div>
                 </button>
-                <a href="projects.html" class="peb-btn-secondary">View Our Projects</a>
             </div>
-            <div class="peb-trust-row">
-                <div class="peb-trust-item"><span class="peb-trust-dot">✓</span> NSCP &amp; ASTM Compliant</div>
-                <div class="peb-trust-item"><span class="peb-trust-dot">✓</span> MIDAS Gen NX 3D FEA</div>
-                <div class="peb-trust-item"><span class="peb-trust-dot">✓</span> Nationwide Delivery</div>
+
+            <div class="overlay-content22">
+                <div class="hero-image-collage">
+                    <img src="a.jpg" alt="Structural Registry" class="collage-img collage-img-1">
+                    <img src="b.png" alt="PEB House" class="collage-img collage-img-2">
+                    <img src="SAVEMORE_01.jpg" alt="Supermarket Structure" class="collage-img collage-img-3">
+                </div>
             </div>
         </div>
-    </section>
+    </div>
 
 
 
