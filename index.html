@@ -163,20 +163,48 @@
 
 
     <div class="image-container" style="position: relative; overflow: hidden;">
-        <video id="hero-video" autoplay muted loop playsinline poster="SAVEMORE_01.jpg" aria-hidden="true"
+        <video id="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true"
             style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none;">
             <source src="AAES_Site_Erection_Walkthrough_Web.mp4" type="video/mp4">
         </video>
         <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 12, 16, 0.82) 0%, rgba(10, 12, 16, 0.55) 55%, rgba(10, 12, 16, 0.35) 100%); z-index: 1; pointer-events: none;"></div>
+        <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: linear-gradient(to bottom, rgba(10, 12, 16, 0) 0%, #0a0c10 100%); z-index: 1; pointer-events: none;"></div>
+        <script>
+            (function () {
+                const v = document.getElementById('hero-video');
+                if (!v) return;
+                v.addEventListener('loadedmetadata', function () {
+                    if (v.currentTime < 0.8) v.currentTime = 0.8;
+                    v.play().catch(function () {});
+                }, { once: true });
+            })();
+        </script>
 
         <div class="another" style="position: relative; z-index: 2;">
             <div class="hero-glow"></div>
             <div class="overlay-content">
-                <h2>Aceron<br>Aquino<br>Engineering<br>Services</h2>
+                <h2>Aceron<br>Aquino<br><span class="bw-carousel-text">Engineering<br>Services</span></h2>
                 <p class="hero-hook-text">
                     Your dedicated partner for sophisticated structural engineering. Access real-time project insights, design files, and live status updates through our exclusive Client Intel Hub.
                 </p>
                 <style>
+                    .bw-carousel-text {
+                        display: inline-block;
+                        padding: 2px 10px;
+                        margin-left: -10px;
+                        border-radius: 6px;
+                        background: linear-gradient(90deg, #ffffff 0%, #ffffff 45%, #111111 55%, #111111 100%);
+                        background-size: 220% 100%;
+                        animation: bwCarouselBg 4.5s ease-in-out infinite alternate, bwCarouselColor 4.5s ease-in-out infinite alternate;
+                    }
+                    @keyframes bwCarouselBg {
+                        0%, 15% { background-position: 100% 0; }
+                        85%, 100% { background-position: 0% 0; }
+                    }
+                    @keyframes bwCarouselColor {
+                        0%, 35% { color: #ffffff; }
+                        65%, 100% { color: #0a0c10; }
+                    }
                     #hero-book-btn {
                         animation: subtle-pulse 2.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
                         box-shadow: 0 4px 15px rgba(0,0,0,0.4);
@@ -195,14 +223,6 @@
                         <span>Book a Call</span>
                     </div>
                 </button>
-            </div>
-
-            <div class="overlay-content22">
-                <div class="hero-image-collage">
-                    <img src="a.jpg" alt="Structural Registry" class="collage-img collage-img-1">
-                    <img src="b.png" alt="PEB House" class="collage-img collage-img-2">
-                    <img src="SAVEMORE_01.jpg" alt="Supermarket Structure" class="collage-img collage-img-3">
-                </div>
             </div>
         </div>
     </div>
