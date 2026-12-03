@@ -243,34 +243,86 @@
                     }
                     ctx.stroke();
 
-                    // Dotted intersections with subtle mouse attraction
+                    // Dotted intersections + subtle glimmer on hover
                     for (let i = 0; i < points.length; i++) {
                         const p = points[i];
                         let tx = p.ox;
                         let ty = p.oy;
-                        let alpha = 0.14;
+                        let factor = 0;
 
                         if (!reducedMotion && mouse.active) {
                             const dx = mouse.x - p.ox;
                             const dy = mouse.y - p.oy;
                             const dist = Math.hypot(dx, dy);
                             if (dist < radius && dist > 0.001) {
-                                const factor = (1 - dist / radius);
+                                factor = 1 - dist / radius;
                                 const pull = factor * factor * maxPull;
                                 tx = p.ox + (dx / dist) * pull;
                                 ty = p.oy + (dy / dist) * pull;
-                                alpha = 0.14 + factor * 0.28;
                             }
                         }
 
                         p.x += (tx - p.x) * 0.14;
                         p.y += (ty - p.y) * 0.14;
+                        p.f = (p.f || 0) + (factor - (p.f || 0)) * 0.14;
+                    }
 
-                        ctx.fillStyle = 'rgba(255, 255, 255, ' + alpha.toFixed(3) + ')';
+                    // Glimmering connecting lines near cursor
+                    if (!reducedMotion) {
+                        ctx.lineWidth = 1;
+                        for (let r = 0; r < rows; r++) {
+                            for (let c = 0; c < cols; c++) {
+                                const idx = r * cols + c;
+                                const p = points[idx];
+                                if (p.f < 0.05) continue;
+                                if (c + 1 < cols) {
+                                    const right = points[idx + 1];
+                                    const lf = Math.min(p.f, right.f);
+                                    if (lf > 0.05) {
+                                        ctx.strokeStyle = 'rgba(186, 230, 253, ' + (lf * 0.22).toFixed(3) + ')';
+                                        ctx.beginPath();
+                                        ctx.moveTo(p.x, p.y);
+                                        ctx.lineTo(right.x, right.y);
+                                        ctx.stroke();
+                                    }
+                                }
+                                if (r + 1 < rows) {
+                                    const down = points[idx + cols];
+                                    const lf = Math.min(p.f, down.f);
+                                    if (lf > 0.05) {
+                                        ctx.strokeStyle = 'rgba(186, 230, 253, ' + (lf * 0.22).toFixed(3) + ')';
+                                        ctx.beginPath();
+                                        ctx.moveTo(p.x, p.y);
+                                        ctx.lineTo(down.x, down.y);
+                                        ctx.stroke();
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // Draw dots with soft glimmer
+                    for (let i = 0; i < points.length; i++) {
+                        const p = points[i];
+                        const f = p.f || 0;
+                        const alpha = 0.14 + f * 0.55;
+                        const dotRadius = 1.2 + f * 0.9;
+
+                        if (f > 0.12) {
+                            ctx.shadowColor = 'rgba(186, 230, 253, ' + (f * 0.65).toFixed(3) + ')';
+                            ctx.shadowBlur = f * 8;
+                        } else {
+                            ctx.shadowBlur = 0;
+                        }
+
+                        ctx.fillStyle = f > 0.12
+                            ? 'rgba(224, 242, 254, ' + alpha.toFixed(3) + ')'
+                            : 'rgba(255, 255, 255, ' + alpha.toFixed(3) + ')';
                         ctx.beginPath();
-                        ctx.arc(p.x, p.y, 1.2, 0, Math.PI * 2);
+                        ctx.arc(p.x, p.y, dotRadius, 0, Math.PI * 2);
                         ctx.fill();
                     }
+                    ctx.shadowBlur = 0;
 
                     if (!reducedMotion) {
                         requestAnimationFrame(draw);
