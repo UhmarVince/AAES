@@ -169,6 +169,8 @@
         </video>
         <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 12, 16, 0.82) 0%, rgba(10, 12, 16, 0.55) 55%, rgba(10, 12, 16, 0.35) 100%); z-index: 1; pointer-events: none;"></div>
         <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: linear-gradient(to bottom, rgba(10, 12, 16, 0) 0%, #0a0c10 100%); z-index: 1; pointer-events: none;"></div>
+        <canvas id="hero-grid-canvas" aria-hidden="true"
+            style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none;"></canvas>
         <script>
             (function () {
                 const v = document.getElementById('hero-video');
@@ -185,8 +187,113 @@
                 });
             })();
         </script>
+        <script>
+            (function () {
+                const canvas = document.getElementById('hero-grid-canvas');
+                const container = canvas && canvas.parentElement;
+                if (!canvas || !container) return;
+                const ctx = canvas.getContext('2d');
+                const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        <div class="another" style="position: relative; z-index: 2;">
+                const spacing = 36;
+                const radius = 140;
+                const maxPull = 10;
+                let width = 0, height = 0, dpr = 1;
+                let cols = 0, rows = 0;
+                let points = [];
+                const mouse = { x: -9999, y: -9999, active: false };
+
+                function buildGrid() {
+                    const rect = container.getBoundingClientRect();
+                    width = rect.width;
+                    height = rect.height;
+                    dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    canvas.width = Math.floor(width * dpr);
+                    canvas.height = Math.floor(height * dpr);
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                    cols = Math.ceil(width / spacing) + 1;
+                    rows = Math.ceil(height / spacing) + 1;
+                    points = [];
+                    for (let r = 0; r < rows; r++) {
+                        for (let c = 0; c < cols; c++) {
+                            const ox = c * spacing;
+                            const oy = r * spacing;
+                            points.push({ ox, oy, x: ox, y: oy });
+                        }
+                    }
+                }
+
+                function draw() {
+                    ctx.clearRect(0, 0, width, height);
+
+                    // Subtle architectural gridlines
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.035)';
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    for (let c = 0; c < cols; c++) {
+                        const x = c * spacing + 0.5;
+                        ctx.moveTo(x, 0);
+                        ctx.lineTo(x, height);
+                    }
+                    for (let r = 0; r < rows; r++) {
+                        const y = r * spacing + 0.5;
+                        ctx.moveTo(0, y);
+                        ctx.lineTo(width, y);
+                    }
+                    ctx.stroke();
+
+                    // Dotted intersections with subtle mouse attraction
+                    for (let i = 0; i < points.length; i++) {
+                        const p = points[i];
+                        let tx = p.ox;
+                        let ty = p.oy;
+                        let alpha = 0.14;
+
+                        if (!reducedMotion && mouse.active) {
+                            const dx = mouse.x - p.ox;
+                            const dy = mouse.y - p.oy;
+                            const dist = Math.hypot(dx, dy);
+                            if (dist < radius && dist > 0.001) {
+                                const factor = (1 - dist / radius);
+                                const pull = factor * factor * maxPull;
+                                tx = p.ox + (dx / dist) * pull;
+                                ty = p.oy + (dy / dist) * pull;
+                                alpha = 0.14 + factor * 0.28;
+                            }
+                        }
+
+                        p.x += (tx - p.x) * 0.14;
+                        p.y += (ty - p.y) * 0.14;
+
+                        ctx.fillStyle = 'rgba(255, 255, 255, ' + alpha.toFixed(3) + ')';
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, 1.2, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    if (!reducedMotion) {
+                        requestAnimationFrame(draw);
+                    }
+                }
+
+                container.addEventListener('mousemove', function (e) {
+                    const rect = container.getBoundingClientRect();
+                    mouse.x = e.clientX - rect.left;
+                    mouse.y = e.clientY - rect.top;
+                    mouse.active = true;
+                });
+                container.addEventListener('mouseleave', function () {
+                    mouse.active = false;
+                });
+                window.addEventListener('resize', buildGrid);
+
+                buildGrid();
+                draw();
+            })();
+        </script>
+
+        <div class="another" style="position: relative; z-index: 3;">
             <div class="hero-glow"></div>
             <div class="overlay-content">
                 <h2>Aceron<br>Aquino<br><span class="bw-carousel-text">Engineering<br>Services</span></h2>
