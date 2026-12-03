@@ -162,10 +162,14 @@
 
 
 
-    <div class="image-container">
+    <div class="image-container" style="position: relative; overflow: hidden;">
+        <video id="hero-video" autoplay muted loop playsinline poster="SAVEMORE_01.jpg" aria-hidden="true"
+            style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none;">
+            <source src="AAES_Site_Erection_Walkthrough_Web.mp4" type="video/mp4">
+        </video>
+        <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 12, 16, 0.82) 0%, rgba(10, 12, 16, 0.55) 55%, rgba(10, 12, 16, 0.35) 100%); z-index: 1; pointer-events: none;"></div>
 
-
-        <div class="another">
+        <div class="another" style="position: relative; z-index: 2;">
             <div class="hero-glow"></div>
             <div class="overlay-content">
                 <h2>Aceron<br>Aquino<br>Engineering<br>Services</h2>
