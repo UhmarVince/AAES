@@ -16,11 +16,21 @@
     --aaes-blue-muted: #1e3a5f;
     --aaes-blue-dim: rgba(56, 169, 255, 0.1);
     --aaes-white: #f3f5f8;
+    --aaes-offwhite-cool: #fcfeff;
+    --aaes-offwhite-base: #f3f5f8;
+    --aaes-offwhite-warm: #efece1;
+    --aaes-offwhite-muted: #dcdcdc;
+    --aaes-azure-bright: #2f8cea;
+    --aaes-azure-mid: #1e67ad;
+    --aaes-navy-deep: #0c3c6b;
+    --aaes-navy-abyss: #092e48;
+    --aaes-steel-slate: #2f4c54;
+    --aaes-steel-mist: #869fa8;
     --aaes-gray: #a4abb6;
     --aaes-gray-muted: #697282;
     --aaes-glass: #141820;
-    --aaes-glass-border: rgba(255, 255, 255, 0.08);
-    --aaes-border-subtle: rgba(255, 255, 255, 0.04);
+    --aaes-glass-border: rgba(220, 220, 220, 0.12);
+    --aaes-border-subtle: rgba(134, 159, 168, 0.14);
     
     /* Gradients (Architectural Reset - No Neon Pink) */
     --gradient-primary: var(--aaes-blue);
@@ -634,9 +644,9 @@ ul {
     height: 52px;
     margin: 0 35px;
     padding: 8px 16px;
-    background: #ffffff;
+    background: var(--aaes-offwhite-cool);
     border-radius: var(--radius-sm);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    border: 1px solid var(--aaes-offwhite-muted);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
     object-fit: contain;
     opacity: 0.92;
@@ -939,7 +949,7 @@ ul {
     top: 20%;
     left: 0%;
     z-index: 3;
-    background: white;
+    background: var(--aaes-offwhite-cool);
 }
 
 @media (max-width: 768px) {
@@ -1185,4 +1195,78 @@ ul {
     color: var(--aaes-gray-muted);
     text-align: right;
     flex-shrink: 0;
+}
+
+/* ==========================================================================
+   REEL CONCEPTS: TONAL NAVY/STEEL DEPTH & PROGRESSIVE INTERACTIVE POLISH
+   ========================================================================== */
+
+/* 5-stop tonal navy/azure/steel depth on elevated cards & interactive states */
+.stat-item,
+.testimonial-card,
+.why-item,
+.reel-spec-item,
+.gallery-card,
+#galleryxx img {
+    background: linear-gradient(160deg, rgba(12, 60, 107, 0.22) 0%, rgba(9, 46, 72, 0.35) 55%, rgba(20, 24, 32, 0.92) 100%);
+    border: 1px solid rgba(134, 159, 168, 0.22);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+}
+
+.stat-item:hover,
+.testimonial-card:hover,
+.why-item:hover,
+.reel-spec-item:hover,
+.gallery-card:hover,
+#galleryxx img:hover {
+    border-color: var(--aaes-azure-bright);
+    box-shadow: 0 12px 28px rgba(9, 46, 72, 0.45), inset 0 1px 0 rgba(252, 254, 255, 0.08);
+}
+
+/* Reel 3: Fluid cursor blueprint spotlight (pointer-events: none, reduced-motion safe) */
+.aaes-blueprint-spotlight {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    background: radial-gradient(
+        420px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+        rgba(47, 140, 234, 0.09),
+        rgba(30, 103, 173, 0.04) 40%,
+        transparent 72%
+    );
+}
+
+body.aaes-spotlight-active .aaes-blueprint-spotlight {
+    opacity: 1;
+}
+
+/* Reel 3: Text pressure precision heading response */
+.aaes-text-pressure {
+    transition: letter-spacing 0.22s ease, color 0.22s ease;
+}
+
+.aaes-text-pressure:hover {
+    letter-spacing: 0.015em;
+    color: var(--aaes-offwhite-cool);
+}
+
+/* Reel 3: 3D perspective & specular depth on project/showcase cards */
+.aaes-card-3d {
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aaes-blueprint-spotlight {
+        display: none;
+    }
+    .aaes-card-3d {
+        transform: none !important;
+    }
+    .aaes-text-pressure:hover {
+        letter-spacing: inherit;
+    }
 }
