@@ -1243,9 +1243,10 @@ body.aaes-spotlight-active .aaes-blueprint-spotlight {
     opacity: 1;
 }
 
-/* Reel 3: Text pressure precision heading response */
+/* Reel 3: Text pressure precision heading response (hover + scroll velocity) */
 .aaes-text-pressure {
-    transition: letter-spacing 0.22s ease, color 0.22s ease;
+    transition: letter-spacing 0.22s ease, color 0.22s ease, text-shadow 0.22s ease;
+    letter-spacing: calc(var(--aaes-scroll-pressure, 0) * 0.025em);
 }
 
 .aaes-text-pressure:hover {
@@ -1259,13 +1260,58 @@ body.aaes-spotlight-active .aaes-blueprint-spotlight {
     will-change: transform;
 }
 
+/* User-scroll-driven progress bar */
+.aaes-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    z-index: 9999;
+    pointer-events: none;
+    transform-origin: left center;
+    transform: scaleX(var(--aaes-scroll-progress, 0));
+    background: linear-gradient(90deg, #0077ff 0%, #38bdf8 60%, #7dd3fc 100%);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+}
+
+/* Sticky header elevation on user scroll */
+.header {
+    transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.header.aaes-scrolled {
+    background-color: rgba(6, 13, 28, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+    box-shadow: 0 10px 30px rgba(2, 8, 20, 0.45);
+}
+
+/* Reel 3 Tunnel 3D + blueprint parallax driven by user scroll */
+.hero-glow,
+.another {
+    transform: translate3d(0, var(--aaes-hero-parallax, 0px), 0) scale(var(--aaes-hero-scale, 1));
+    will-change: transform;
+}
+
+.reel-frame-wrapper {
+    transform: translate3d(0, var(--aaes-reel-parallax, 0px), 0);
+    will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .aaes-blueprint-spotlight {
+    .aaes-blueprint-spotlight,
+    .aaes-scroll-progress {
         display: none;
     }
-    .aaes-card-3d {
+    .aaes-card-3d,
+    .hero-glow,
+    .another,
+    .reel-frame-wrapper {
         transform: none !important;
     }
+    .aaes-text-pressure,
     .aaes-text-pressure:hover {
         letter-spacing: inherit;
     }
