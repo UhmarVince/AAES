@@ -3,7 +3,7 @@
   Foundation: Grounded / Precision Structural / Architectural
 */
 
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
 
 :root {
     /* Architectural Slate Palette */
@@ -12,7 +12,7 @@
     --aaes-surface: #161b22;
     --aaes-surface-raised: #1c222c;
     --aaes-surface-card: #141820;
-    --aaes-blue: #38a9ff;
+    --aaes-blue: #5b9bd5;
     --aaes-blue-muted: #1e3a5f;
     --aaes-blue-dim: rgba(56, 169, 255, 0.1);
     --aaes-white: #f3f5f8;
@@ -37,9 +37,9 @@
     --gradient-overlay: 1px solid var(--aaes-glass-border);
 
     /* Technical Typography */
-    --aaes-font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
-    --aaes-font-mono: 'IBM Plex Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    --aaes-font-display: 'IBM Plex Sans', sans-serif;
+    --aaes-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --aaes-font-mono: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --aaes-font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
     /* Architectural Spacing & Borders */
     --radius-sm: 2px;
@@ -100,13 +100,14 @@ h1, h2, h3, h4, .headings {
     -webkit-text-fill-color: initial;
 }
 
-/* Monospace Technical Eyebrow */
+/* Architectural Section Eyebrow */
 .eyebrow-mono {
-    font-family: var(--aaes-font-mono);
+    font-family: var(--aaes-font-sans);
     font-size: 0.75rem;
-    letter-spacing: 2px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--aaes-blue);
+    color: var(--aaes-steel-mist);
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -196,7 +197,7 @@ ul {
     left: 0;
     width: 0;
     height: 1px;
-    background: var(--aaes-blue);
+    background: rgba(255, 255, 255, 0.65);
     transition: var(--transition-base);
 }
 
@@ -404,12 +405,12 @@ ul {
 }
 
 .premium-btn {
-    background: var(--aaes-blue);
+    background: var(--aaes-white);
     color: #0c0e12 !important;
-    border: 1px solid var(--aaes-blue);
+    border: 1px solid var(--aaes-white);
     padding: 13px 26px;
     border-radius: var(--radius-sm);
-    font-family: var(--aaes-font-mono);
+    font-family: var(--aaes-font-sans);
     font-weight: 600;
     font-size: 0.84rem;
     letter-spacing: 1px;
@@ -423,8 +424,8 @@ ul {
 }
 
 .premium-btn:hover {
-    background: #62bdff;
-    border-color: #62bdff;
+    background: #e2e8f0;
+    border-color: #e2e8f0;
     transform: translateY(-1px);
 }
 
@@ -699,7 +700,8 @@ ul {
 }
 
 .stat-number {
-    font-family: var(--aaes-font-mono);
+    font-family: var(--aaes-font-display);
+    font-variant-numeric: tabular-nums;
     font-size: 3rem;
     font-weight: 700;
     line-height: 1.1;
@@ -735,9 +737,8 @@ ul {
     background: var(--aaes-surface);
     border-radius: var(--radius-sm);
     border: 1px solid var(--aaes-glass-border);
-    border-left: 2px solid var(--aaes-blue);
     font-size: 0.88rem;
-    font-family: var(--aaes-font-mono);
+    font-family: var(--aaes-font-sans);
 }
 
 /* --- FOOTER --- */
@@ -834,7 +835,7 @@ ul {
 .aaes-real-pin {
     width: 8px;
     height: 8px;
-    background: var(--aaes-blue);
+    background: rgba(255, 255, 255, 0.65);
     border-radius: 50%;
     border: 2px solid white;
     z-index: 2;
@@ -845,7 +846,7 @@ ul {
     position: absolute;
     width: 8px;
     height: 8px;
-    background: var(--aaes-blue);
+    background: rgba(255, 255, 255, 0.65);
     border-radius: 50%;
     opacity: 0.6;
     animation: realPinPulse 2s infinite;
@@ -1198,19 +1199,18 @@ ul {
 }
 
 /* ==========================================================================
-   REEL CONCEPTS: TONAL NAVY/STEEL DEPTH & PROGRESSIVE INTERACTIVE POLISH
+   ARCHITECTURAL SURFACE DEPTH & PROGRESSIVE INTERACTIVE POLISH
    ========================================================================== */
 
-/* 5-stop tonal navy/azure/steel depth on elevated cards & interactive states */
 .stat-item,
 .testimonial-card,
 .why-item,
 .reel-spec-item,
 .gallery-card,
 #galleryxx img {
-    background: linear-gradient(160deg, rgba(12, 60, 107, 0.22) 0%, rgba(9, 46, 72, 0.35) 55%, rgba(20, 24, 32, 0.92) 100%);
-    border: 1px solid rgba(134, 159, 168, 0.22);
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+    background: var(--aaes-surface-card);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
 }
 
 .stat-item:hover,
@@ -1219,60 +1219,13 @@ ul {
 .reel-spec-item:hover,
 .gallery-card:hover,
 #galleryxx img:hover {
-    border-color: var(--aaes-azure-bright);
-    box-shadow: 0 12px 28px rgba(9, 46, 72, 0.45), inset 0 1px 0 rgba(252, 254, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.18);
 }
 
-/* Reel 3: Fluid cursor blueprint spotlight (pointer-events: none, reduced-motion safe) */
-.aaes-blueprint-spotlight {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0;
-    transition: opacity 0.35s ease;
-    background: radial-gradient(
-        420px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
-        rgba(47, 140, 234, 0.09),
-        rgba(30, 103, 173, 0.04) 40%,
-        transparent 72%
-    );
-}
-
-body.aaes-spotlight-active .aaes-blueprint-spotlight {
-    opacity: 1;
-}
-
-/* Reel 3: Text pressure precision heading response (hover + scroll velocity) */
-.aaes-text-pressure {
-    transition: letter-spacing 0.22s ease, color 0.22s ease, text-shadow 0.22s ease;
-    letter-spacing: calc(var(--aaes-scroll-pressure, 0) * 0.025em);
-}
-
-.aaes-text-pressure:hover {
-    letter-spacing: 0.015em;
-    color: var(--aaes-offwhite-cool);
-}
-
-/* Reel 3: 3D perspective & specular depth on project/showcase cards */
+/* 3D perspective depth on project/showcase cards */
 .aaes-card-3d {
     transform-style: preserve-3d;
     will-change: transform;
-}
-
-/* User-scroll-driven progress bar */
-.aaes-scroll-progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    z-index: 9999;
-    pointer-events: none;
-    transform-origin: left center;
-    transform: scaleX(var(--aaes-scroll-progress, 0));
-    background: linear-gradient(90deg, #0077ff 0%, #38bdf8 60%, #7dd3fc 100%);
-    box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
 }
 
 /* Sticky header elevation on user scroll */
@@ -1281,11 +1234,11 @@ body.aaes-spotlight-active .aaes-blueprint-spotlight {
 }
 
 .header.aaes-scrolled {
-    background-color: rgba(6, 13, 28, 0.88);
+    background-color: rgba(12, 14, 18, 0.9);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(56, 189, 248, 0.25);
-    box-shadow: 0 10px 30px rgba(2, 8, 20, 0.45);
+    border-bottom: 1px solid var(--aaes-glass-border);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
 /* Reel 3 Tunnel 3D + blueprint parallax driven by user scroll */

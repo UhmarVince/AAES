@@ -1,9 +1,7 @@
 /*
  * AAES Progressive Interactive Polish (Reel 3 concepts)
- * - Fluid cursor blueprint spotlight
- * - Text pressure precision heading response (hover + scroll velocity)
  * - 3D perspective depth on project & showcase cards
- * - User-scroll-driven progress bar, header elevation, 3D tunnel/parallax depth, and stat count-up
+ * - Header elevation, 3D tunnel/parallax depth, and stat count-up
  * Respects prefers-reduced-motion and leaves core JS untouched.
  */
 (function () {
@@ -14,42 +12,7 @@
     }
 
     function init() {
-        // 1. Fluid cursor blueprint spotlight
-        var spotlight = document.createElement('div');
-        spotlight.className = 'aaes-blueprint-spotlight';
-        spotlight.setAttribute('aria-hidden', 'true');
-        document.body.appendChild(spotlight);
-
-        var rafId = null;
-        var lastX = 0;
-        var lastY = 0;
-
-        document.addEventListener('pointermove', function (e) {
-            if (e.pointerType === 'touch') return;
-            lastX = e.clientX;
-            lastY = e.clientY;
-            if (!document.body.classList.contains('aaes-spotlight-active')) {
-                document.body.classList.add('aaes-spotlight-active');
-            }
-            if (rafId) return;
-            rafId = window.requestAnimationFrame(function () {
-                spotlight.style.setProperty('--spotlight-x', lastX + 'px');
-                spotlight.style.setProperty('--spotlight-y', lastY + 'px');
-                rafId = null;
-            });
-        }, { passive: true });
-
-        document.addEventListener('pointerleave', function () {
-            document.body.classList.remove('aaes-spotlight-active');
-        }, { passive: true });
-
-        // 2. Text pressure precision heading response
-        var headings = document.querySelectorAll('h1, h2, .headings, .headingsxx');
-        for (var i = 0; i < headings.length; i++) {
-            headings[i].classList.add('aaes-text-pressure');
-        }
-
-        // 3. 3D perspective depth on project & showcase cards
+        // 1. 3D perspective depth on project & showcase cards
         var cards = document.querySelectorAll('.stat-item, .testimonial-card, .why-item, .reel-spec-item, .gallery-card, #galleryxx img');
         for (var j = 0; j < cards.length; j++) {
             (function (card) {
@@ -71,25 +34,14 @@
             })(cards[j]);
         }
 
-        // 4. User-scroll-driven progress bar, header elevation, 3D tunnel/parallax depth, & text pressure
-        var progressBar = document.createElement('div');
-        progressBar.className = 'aaes-scroll-progress';
-        progressBar.setAttribute('aria-hidden', 'true');
-        document.body.appendChild(progressBar);
-
+        // 2. Header elevation & 3D tunnel/parallax depth on user scroll
         var header = document.querySelector('.header');
         var rootStyle = document.documentElement.style;
         var scrollRaf = null;
-        var lastScrollY = window.scrollY || window.pageYOffset || 0;
-        var pressureDecayTimer = null;
 
         function updateOnScroll() {
             scrollRaf = null;
             var scrollTop = window.scrollY || window.pageYOffset || 0;
-            var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            var progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
-
-            rootStyle.setProperty('--aaes-scroll-progress', progress.toFixed(4));
 
             if (header) {
                 if (scrollTop > 24) {
@@ -106,19 +58,6 @@
             rootStyle.setProperty('--aaes-hero-parallax', heroShift.toFixed(1) + 'px');
             rootStyle.setProperty('--aaes-hero-scale', heroScale.toFixed(4));
             rootStyle.setProperty('--aaes-reel-parallax', reelShift.toFixed(1) + 'px');
-
-            // Reel 3 Text Pressure driven by scroll velocity, resets when user stops scrolling
-            var delta = Math.abs(scrollTop - lastScrollY);
-            lastScrollY = scrollTop;
-            var pressure = Math.min(1, delta / 45);
-            rootStyle.setProperty('--aaes-scroll-pressure', pressure.toFixed(3));
-
-            if (pressureDecayTimer) {
-                window.clearTimeout(pressureDecayTimer);
-            }
-            pressureDecayTimer = window.setTimeout(function () {
-                rootStyle.setProperty('--aaes-scroll-pressure', '0');
-            }, 140);
         }
 
         window.addEventListener('scroll', function () {

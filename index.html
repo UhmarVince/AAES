@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -30,10 +30,10 @@
         crossorigin="anonymous"></script>
     <script src="https://vercel.com/analytics/script.js" defer></script>
 
-    <!-- Typography: IBM Plex Sans & IBM Plex Mono -->
+    <!-- Typography: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
     <link rel="stylesheet" href="style.css">
@@ -267,7 +267,7 @@
                         p.f = (p.f || 0) + (factor - (p.f || 0)) * 0.14;
                     }
 
-                    // Glimmering connecting lines near cursor
+                    // Connecting lines near cursor
                     if (!reducedMotion) {
                         ctx.lineWidth = 1;
                         for (let r = 0; r < rows; r++) {
@@ -279,7 +279,7 @@
                                     const right = points[idx + 1];
                                     const lf = Math.min(p.f, right.f);
                                     if (lf > 0.05) {
-                                        ctx.strokeStyle = 'rgba(186, 230, 253, ' + (lf * 0.22).toFixed(3) + ')';
+                                        ctx.strokeStyle = 'rgba(255, 255, 255, ' + (lf * 0.08).toFixed(3) + ')';
                                         ctx.beginPath();
                                         ctx.moveTo(p.x, p.y);
                                         ctx.lineTo(right.x, right.y);
@@ -290,7 +290,7 @@
                                     const down = points[idx + cols];
                                     const lf = Math.min(p.f, down.f);
                                     if (lf > 0.05) {
-                                        ctx.strokeStyle = 'rgba(186, 230, 253, ' + (lf * 0.22).toFixed(3) + ')';
+                                        ctx.strokeStyle = 'rgba(255, 255, 255, ' + (lf * 0.08).toFixed(3) + ')';
                                         ctx.beginPath();
                                         ctx.moveTo(p.x, p.y);
                                         ctx.lineTo(down.x, down.y);
@@ -301,28 +301,18 @@
                         }
                     }
 
-                    // Draw dots with soft glimmer
+                    // Draw dots
                     for (let i = 0; i < points.length; i++) {
                         const p = points[i];
                         const f = p.f || 0;
-                        const alpha = 0.14 + f * 0.55;
-                        const dotRadius = 1.2 + f * 0.9;
+                        const alpha = 0.14 + f * 0.35;
+                        const dotRadius = 1.2 + f * 0.6;
 
-                        if (f > 0.12) {
-                            ctx.shadowColor = 'rgba(186, 230, 253, ' + (f * 0.65).toFixed(3) + ')';
-                            ctx.shadowBlur = f * 8;
-                        } else {
-                            ctx.shadowBlur = 0;
-                        }
-
-                        ctx.fillStyle = f > 0.12
-                            ? 'rgba(224, 242, 254, ' + alpha.toFixed(3) + ')'
-                            : 'rgba(255, 255, 255, ' + alpha.toFixed(3) + ')';
+                        ctx.fillStyle = 'rgba(255, 255, 255, ' + alpha.toFixed(3) + ')';
                         ctx.beginPath();
                         ctx.arc(p.x, p.y, dotRadius, 0, Math.PI * 2);
                         ctx.fill();
                     }
-                    ctx.shadowBlur = 0;
 
                     if (!reducedMotion) {
                         requestAnimationFrame(draw);
@@ -367,14 +357,10 @@
                         100% { background-position: -100% 0; }
                     }
                     #hero-book-btn {
-                        animation: subtle-pulse 2.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
-                        box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-                        transition: all 0.3s ease;
-                        border: 1px solid var(--aaes-blue);
+                        transition: all 0.25s ease;
                     }
                     #hero-book-btn:hover {
-                        transform: translateY(-5px) scale(1.05);
-                        background: rgba(56, 169, 255, 0.2);
+                        transform: translateY(-2px);
                     }
                 </style>
                 <button class="glass-button" id="hero-book-btn"
@@ -485,7 +471,7 @@
         <div class="reel-container">
             <!-- Technical Narrative Column -->
             <div class="reel-info-col">
-                <span class="eyebrow-mono">// FIELD TO SPECIFICATION &bull; INSIDE AAES</span>
+                <span class="eyebrow-mono">Field to Specification &middot; Inside AAES</span>
                 <h2>From Blueprint to Reality</h2>
                 <p class="reel-description">
                     Building the future, one structure at a time. From initial computational modeling and finite element simulation to actual on-site structural assembly, Aceron Aquino Engineering Services ensures absolute structural safety, rigorous NSCP compliance, and engineering excellence across commercial, institutional, and residential landmarks.
@@ -542,7 +528,7 @@
                         </iframe>
                     </div>
                     <div class="reel-frame-meta">
-                        <span>AAES REEL // ARCHITECTURAL SPOTLIGHT</span>
+                        <span>AAES Reel &mdash; Architectural Spotlight</span>
                         <span>1080 &times; 1920 (9:16)</span>
                     </div>
                 </div>
@@ -585,8 +571,7 @@
             height: 60px;
             border-radius: 50%;
             object-fit: cover;
-            border: 2px solid var(--aaes-blue);
-            box-shadow: 0 0 10px rgba(56, 169, 255, 0.3);
+            border: 1px solid var(--aaes-glass-border);
         }
     </style>
     <section class="testimonial-section" style="padding: var(--spacing-lg) 5%; background: var(--aaes-night);">
@@ -596,16 +581,16 @@
             <!-- Testimonial 1 -->
             <div class="testimonial-card" style="padding: 36px 32px; border-radius: var(--radius-md); text-align: left; position: relative; display: flex; flex-direction: column;">
                 <div style="font-family: var(--aaes-font-mono); font-size: 0.75rem; color: var(--aaes-blue); letter-spacing: 1.5px; margin-bottom: 16px; text-transform: uppercase;">
-                    // CLIENT VERIFICATION &bull; CONTRACTING PARTNER
+                    Client Verification &middot; Contracting Partner
                 </div>
                 <p style="font-size: 1.05rem; line-height: 1.7; color: var(--aaes-white); margin-bottom: 24px; position: relative; z-index: 1;">
                     &ldquo;Engr. Uhmar of AAES consistently delivers structural designs that are clear, accurate, and ready for actual construction. We trust his work for our PCAB licensed general contracting projects at Delta DNC Inc because he understands both design engineering and site execution.&rdquo;
                 </p>
                 <div style="display: flex; align-items: center; justify-content: flex-start; gap: 15px; margin-top: auto; border-top: 1px solid var(--aaes-glass-border); padding-top: 18px;">
-                    <img src="500021163_1073733864629803_400052643261309156_n.jpg" alt="Engr. Clark B. Ferrer" class="testimonial-avatar" style="width: 52px; height: 52px; border-radius: var(--radius-sm); border: 1px solid var(--aaes-blue); box-shadow: none;">
+                    <img src="500021163_1073733864629803_400052643261309156_n.jpg" alt="Engr. Clark B. Ferrer" class="testimonial-avatar" style="width: 52px; height: 52px; border-radius: var(--radius-sm); border: 1px solid var(--aaes-glass-border); box-shadow: none;">
                     <div style="text-align: left;">
                         <h4 style="margin: 0; font-size: 1rem; color: var(--aaes-white); font-family: var(--aaes-font-display);">Engr. Clark B. Ferrer</h4>
-                        <span style="font-size: 0.8rem; font-family: var(--aaes-font-mono); color: var(--aaes-gray);">CEO / PRESIDENT of <a href="https://deltadnc.com" target="_blank" class="company-link">Delta DNC Inc.</a></span>
+                        <span style="font-size: 0.8rem; font-family: var(--aaes-font-sans); color: var(--aaes-gray);">President &amp; CEO of <a href="https://deltadnc.com" target="_blank" class="company-link">Delta DNC Inc.</a></span>
                     </div>
                 </div>
             </div>
@@ -616,7 +601,7 @@
     <section class="faq-section" style="padding: var(--spacing-lg) 5%; background: var(--aaes-night);">
         <div style="max-width: 800px; margin: 0 auto;">
             <div style="text-align: center; margin-bottom: 40px;">
-                <span class="eyebrow-mono">// CLIENT INQUIRIES &bull; SCOPE & STANDARDS</span>
+                <span class="eyebrow-mono">Client Inquiries &middot; Scope &amp; Standards</span>
                 <h2 class="headings">Frequently Asked Questions</h2>
             </div>
             
@@ -778,19 +763,19 @@
             </style>
             <div class="why-grid">
                 <div class="why-item" style="border-radius: var(--radius-md); padding: 25px; transition: 0.25s;">
-                    <h3 style="color: var(--aaes-blue); margin-bottom: 8px; font-size: 1.15rem; font-family: var(--aaes-font-mono);">// EXPERT ENGINEERING</h3>
+                    <h3 style="color: var(--aaes-blue); margin-bottom: 8px; font-size: 1.15rem; font-family: var(--aaes-font-mono);">Expert Engineering</h3>
                     <p style="color: var(--aaes-gray); font-size: 0.95rem; line-height: 1.6;">Years of structural design and advanced computational analysis ensuring complete safety and rigorous code compliance.</p>
                 </div>
                 <div class="why-item" style="border-radius: var(--radius-md); padding: 25px; transition: 0.25s;">
-                    <h3 style="color: var(--aaes-blue); margin-bottom: 8px; font-size: 1.15rem; font-family: var(--aaes-font-mono);">// COST-EFFECTIVE VALUE</h3>
+                    <h3 style="color: var(--aaes-blue); margin-bottom: 8px; font-size: 1.15rem; font-family: var(--aaes-font-mono);">Cost-Effective Value</h3>
                     <p style="color: var(--aaes-gray); font-size: 0.95rem; line-height: 1.6;">We optimize structural sizing and detailing to conserve material volume and construction costs without sacrificing structural integrity.</p>
                 </div>
                 <div class="why-item" style="border-radius: var(--radius-md); padding: 25px; transition: 0.25s;">
-                    <h3 style="color: var(--aaes-blue); margin-bottom: 8px; font-size: 1.15rem; font-family: var(--aaes-font-mono);">// RAPID TURNAROUND</h3>
+                    <h3 style="color: var(--aaes-blue); margin-bottom: 8px; font-size: 1.15rem; font-family: var(--aaes-font-mono);">Rapid Turnaround</h3>
                     <p style="color: var(--aaes-gray); font-size: 0.95rem; line-height: 1.6;">We strictly respect project deadlines, delivering clear, construction-ready blueprints and complete calculations promptly.</p>
                 </div>
                 <div class="why-item" style="border-radius: var(--radius-md); padding: 25px; transition: 0.25s;">
-                    <h3 style="color: var(--aaes-blue); margin-bottom: 8px; font-size: 1.15rem; font-family: var(--aaes-font-mono);">// 100% CODE COMPLIANT</h3>
+                    <h3 style="color: var(--aaes-blue); margin-bottom: 8px; font-size: 1.15rem; font-family: var(--aaes-font-mono);">100% Code Compliant</h3>
                     <p style="color: var(--aaes-gray); font-size: 0.95rem; line-height: 1.6;">Complete conformance with the National Structural Code of the Philippines (NSCP 2015) and international building standards.</p>
                 </div>
             </div>
@@ -874,7 +859,7 @@
             <div><img src="Engr_Uhmar.jpg" id="uhmar"></div>
             <div class="details">
                 <p class="headProf">Engr. Uhmar Vince Aceron</p><br>
-                Founder / Structural Engineer<br><br>
+                Founder &amp; Principal Structural Engineer<br><br>
                 <p class="headProf">Education:</p><br>
                 B.S. in Civil Engineering - Mapúa University<br>
                 M.S. in Civil Engineering (Ongoing)<br><br>
@@ -921,13 +906,12 @@
     <!-- --- ARCHITECTURAL CONTACT SECTION --- -->
     <section id="contact-section" style="padding: var(--spacing-lg) 5%; background: var(--aaes-night-alt);">
         <div style="max-width: 800px; margin: 0 auto; text-align: center;">
-            <span class="eyebrow-mono">// DIRECT INQUIRY &bull; CONSULTATION BRIEF</span>
+            <span class="eyebrow-mono">Direct Inquiry &middot; Consultation Brief</span>
             <h2 class="headings" style="margin-bottom: 10px;">Get in Touch</h2>
             <p style="color: var(--aaes-gray); margin-bottom: 25px;">Discuss your structural engineering requirements with our design team.</p>
-            <div style="background: var(--aaes-surface); border: 1px solid var(--aaes-glass-border); border-left: 3px solid var(--aaes-blue); border-radius: var(--radius-sm); padding: 18px 22px; margin-bottom: 35px; display: flex; align-items: center; gap: 20px; text-align: left;">
-                <div style="font-family: var(--aaes-font-mono); font-size: 1.2rem; color: var(--aaes-blue);">[SPEC]</div>
+            <div style="background: var(--aaes-surface); border: 1px solid var(--aaes-glass-border); border-radius: var(--radius-sm); padding: 18px 22px; margin-bottom: 35px; display: flex; align-items: center; gap: 20px; text-align: left;">
                 <div>
-                    <h4 style="color: var(--aaes-white); margin-bottom: 4px; font-family: var(--aaes-font-mono); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px;">Complimentary Project Planning Asset</h4>
+                    <h4 style="color: var(--aaes-white); margin-bottom: 4px; font-family: var(--aaes-font-sans); font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;">Complimentary Project Planning Asset</h4>
                     <p style="color: var(--aaes-gray); font-size: 0.88rem; margin: 0;">Submit an inquiry to receive our <strong>Structural Design Project Planning Checklist</strong> for permitting and design sequencing.</p>
                 </div>
             </div>
@@ -939,7 +923,7 @@
                     <input type="email" id="email" placeholder="Email Address" required
                         style="background: var(--aaes-surface); border: 1px solid var(--aaes-glass-border); padding: 14px 16px; border-radius: var(--radius-sm); color: white; width: 100%; font-family: var(--aaes-font-sans); font-size: 0.95rem;">
                 </div>
-                <input type="text" id="subject" placeholder="Project Subject / Scope" required
+                <input type="text" id="subject" placeholder="Project Subject &amp; Scope" required
                     style="background: var(--aaes-surface); border: 1px solid var(--aaes-glass-border); padding: 14px 16px; border-radius: var(--radius-sm); color: white; width: 100%; font-family: var(--aaes-font-sans); font-size: 0.95rem;">
                 <textarea id="message" placeholder="Project Location, Scope, Structural Demands..." rows="5" required
                     style="background: var(--aaes-surface); border: 1px solid var(--aaes-glass-border); padding: 14px 16px; border-radius: var(--radius-sm); color: white; width: 100%; resize: vertical; font-family: var(--aaes-font-sans); font-size: 0.95rem;"></textarea>
@@ -1180,13 +1164,13 @@
             animation: popup-bounce 2s ease infinite;
         }
     </style>
-    <div id="help-popup" class="help-popup" style="display: none; position: fixed; bottom: 30px; left: 30px; background: rgba(18, 18, 18, 0.95); backdrop-filter: blur(10px); border: 2px solid var(--aaes-blue); padding: 25px; border-radius: 15px; z-index: 10000; max-width: 320px; box-shadow: 0 0 20px rgba(56, 169, 255, 0.4); transform: translateY(50px) scale(0.9); opacity: 0; transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);">
+    <div id="help-popup" class="help-popup" style="display: none; position: fixed; bottom: 30px; left: 30px; background: rgba(18, 18, 18, 0.95); backdrop-filter: blur(10px); border: 1px solid var(--aaes-glass-border); padding: 25px; border-radius: 15px; z-index: 10000; max-width: 320px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); transform: translateY(50px) scale(0.9); opacity: 0; transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);">
         <button id="close-popup" style="position: absolute; top: 10px; right: 10px; background: none; border: none; color: var(--aaes-gray); cursor: pointer; font-size: 1.5rem; line-height: 1; transition: 0.3s;">&times;</button>
         <div style="display: flex; gap: 15px; margin-bottom: 15px; align-items: center;">
             <div style="width: 45px; height: 45px; border-radius: 50%; background: var(--aaes-blue); display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;">
                 <img src="logo.png" style="width: 25px; filter: invert(1) brightness(2);">
             </div>
-            <h3 style="margin: 0; font-size: 1.15rem; color: var(--aaes-white); font-family: 'Outfit', sans-serif;">Need Structural Advice?</h3>
+            <h3 style="margin: 0; font-size: 1.15rem; color: var(--aaes-white); font-family: var(--aaes-font-display);">Need Structural Advice?</h3>
         </div>
         <p style="font-size: 0.9rem; color: var(--aaes-gray); margin-bottom: 15px;">Our AI Structural Assistant is online right now. Talk with us to discuss your needs or request a quick quote!</p>
         <button id="open-chat-btn" class="glass-button" style="padding: 10px 20px; font-size: 0.95rem; width: 100%; text-align: center; background: var(--aaes-blue); border-color: var(--aaes-blue); font-weight: bold;">Chat with an Engineer</button>
@@ -1242,10 +1226,10 @@
         }
 
         @keyframes subtle-pulse {
-            0% { box-shadow: 0 0 0 0 rgba(56, 169, 255, 0.7); transform: scale(1); }
+            0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.25); transform: scale(1); }
             50% { transform: scale(1.03); }
-            70% { box-shadow: 0 0 0 15px rgba(56, 169, 255, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(56, 169, 255, 0); transform: scale(1); }
+            70% { box-shadow: 0 0 0 12px rgba(255, 255, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); transform: scale(1); }
         }
 
         .sticky-cta-widget .glass-button.alt {

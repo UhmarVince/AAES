@@ -104,7 +104,7 @@
                             const right = points[idx + 1];
                             const lf = Math.min(p.f, right.f);
                             if (lf > 0.05) {
-                                ctx.strokeStyle = 'rgba(186, 230, 253, ' + (lf * 0.22).toFixed(3) + ')';
+                                ctx.strokeStyle = 'rgba(255, 255, 255, ' + (lf * 0.08).toFixed(3) + ')';
                                 ctx.beginPath();
                                 ctx.moveTo(p.x, p.y);
                                 ctx.lineTo(right.x, right.y);
@@ -115,7 +115,7 @@
                             const down = points[idx + cols];
                             const lf = Math.min(p.f, down.f);
                             if (lf > 0.05) {
-                                ctx.strokeStyle = 'rgba(186, 230, 253, ' + (lf * 0.22).toFixed(3) + ')';
+                                ctx.strokeStyle = 'rgba(255, 255, 255, ' + (lf * 0.08).toFixed(3) + ')';
                                 ctx.beginPath();
                                 ctx.moveTo(p.x, p.y);
                                 ctx.lineTo(down.x, down.y);
@@ -129,24 +129,14 @@
             for (let i = 0; i < points.length; i++) {
                 const p = points[i];
                 const f = p.f;
-                const alpha = 0.14 + f * 0.55;
-                const dotRadius = 1.2 + f * 0.9;
+                const alpha = 0.14 + f * 0.35;
+                const dotRadius = 1.2 + f * 0.6;
 
-                if (f > 0.12) {
-                    ctx.shadowColor = 'rgba(186, 230, 253, ' + (f * 0.65).toFixed(3) + ')';
-                    ctx.shadowBlur = f * 8;
-                } else {
-                    ctx.shadowBlur = 0;
-                }
-
-                ctx.fillStyle = f > 0.12
-                    ? 'rgba(224, 242, 254, ' + alpha.toFixed(3) + ')'
-                    : 'rgba(255, 255, 255, ' + alpha.toFixed(3) + ')';
+                ctx.fillStyle = 'rgba(255, 255, 255, ' + alpha.toFixed(3) + ')';
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, dotRadius, 0, Math.PI * 2);
                 ctx.fill();
             }
-            ctx.shadowBlur = 0;
 
             if (!reducedMotion) {
                 requestAnimationFrame(draw);
