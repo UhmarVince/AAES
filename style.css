@@ -405,15 +405,15 @@ ul {
 }
 
 .premium-btn {
-    background: var(--aaes-white);
-    color: #0c0e12 !important;
-    border: 1px solid var(--aaes-white);
+    background: var(--aaes-white, #FCFEFF);
+    color: #0C0E12 !important;
+    border: 1px solid var(--aaes-white, #FCFEFF);
     padding: 13px 26px;
-    border-radius: var(--radius-sm);
+    border-radius: 999px;
     font-family: var(--aaes-font-sans);
     font-weight: 600;
     font-size: 0.84rem;
-    letter-spacing: 1px;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     display: inline-flex;
     align-items: center;
@@ -443,9 +443,9 @@ ul {
 }
 
 .service-card {
-    background: var(--aaes-surface-card);
-    border: 1px solid var(--aaes-glass-border);
-    border-radius: var(--radius-md);
+    background: var(--aaes-surface, #13263A);
+    border: 1px solid rgba(252, 254, 255, 0.12);
+    border-radius: 18px;
     padding: 32px 28px;
     text-align: left;
     transition: var(--transition-base);
@@ -1092,10 +1092,10 @@ ul {
 
 /* --- ARCHITECTURAL PROJECT CARDS --- */
 .gallery-card {
-    background: var(--aaes-surface-card) !important;
-    border: 1px solid var(--aaes-glass-border) !important;
-    border-radius: var(--radius-md) !important;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    background: var(--aaes-surface, #13263A) !important;
+    border: 1px solid rgba(252, 254, 255, 0.12) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     transition: var(--transition-base);
     backdrop-filter: none !important;
     display: flex;
@@ -1123,9 +1123,9 @@ ul {
 }
 
 .meta-software-tag {
-    color: #64ffda;
-    background: rgba(100, 255, 218, 0.08);
-    border: 1px solid rgba(100, 255, 218, 0.25);
+    color: var(--aaes-mineral-light, #869FA8);
+    background: rgba(19, 38, 58, 0.72);
+    border: 1px solid rgba(252, 254, 255, 0.14);
     padding: 2px 7px;
     border-radius: var(--radius-sm);
     font-size: 0.68rem;
@@ -1142,9 +1142,9 @@ ul {
 }
 
 .track-dir-column {
-    background: var(--aaes-surface-card);
-    border: 1px solid var(--aaes-glass-border);
-    border-radius: var(--radius-md);
+    background: var(--aaes-surface, #13263A);
+    border: 1px solid rgba(252, 254, 255, 0.12);
+    border-radius: 18px;
     padding: 28px;
 }
 
@@ -1731,4 +1731,12 @@ ul {
 
 .why-aaes-section .why-item p {
     color: #CBD5E1 !important;
+}
+
+/* --- BLOG & INNER PAGE CTA CARD (GASPAR ALIGNMENT) --- */
+.cta-section {
+    background: var(--aaes-surface, #13263A);
+    border: 1px solid rgba(252, 254, 255, 0.12);
+    border-radius: 18px;
+    padding: 40px 32px;
 }

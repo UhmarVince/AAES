@@ -685,3 +685,29 @@ body{
         width: 20px;
     }
 }
+
+/* --- GASPAR & REEL POLISH ALIGNMENT --- */
+.header.aaes-scrolled {
+    background: rgba(12, 14, 18, 0.96) !important;
+    border-bottom-color: rgba(252, 254, 255, 0.14) !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+.header .nav a {
+    border-radius: 999px;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+.header .nav a:hover,
+.header .nav a.active {
+    background: rgba(19, 38, 58, 0.72);
+    color: #FCFEFF;
+}
+.aaes-card-3d {
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.cert-card, .info-card, .contact-form-container {
+    background: #13263A;
+    border: 1px solid rgba(252, 254, 255, 0.12);
+    border-radius: 18px;
+}
