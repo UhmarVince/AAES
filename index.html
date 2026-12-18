@@ -363,6 +363,10 @@
                         transform: translateY(-2px);
                     }
                 </style>
+                <div class="hero-micro-index" aria-label="Locations and Standards">
+                    <span>DAVAO &middot; MANILA &middot; CEBU</span>
+                    <span>NSCP 2015 &middot; MIDAS GEN NX</span>
+                </div>
                 <button class="glass-button" id="hero-book-btn"
                     onclick="window.open('https://calendly.com/aceronuhmarvince/consultation-structural-engineering-services', '_blank')">
                     <div style="display: flex;align-items: center;gap: 10px;">
@@ -414,19 +418,88 @@
 
 
 
-    <!-- --- PROJECTS GALLERY --- -->
+    <!-- --- PROJECTS GALLERY (Gaspar Sticky Stacked Architectural Cards) --- -->
     <section id="projects" class="fourthPart">
-        <h2 class="headingsxx">Latest Structural Design Projects</h2>
+        <div class="projects-header">
+            <span class="eyebrow-mono">Selected Works &middot; Structural &amp; Seismic</span>
+            <h2 class="headingsxx">Latest Structural Design Projects</h2>
+        </div>
 
-        <div class="gallery-containerxx">
-            <div class="galleryxx" id="galleryxx"
-                style="display: flex; gap: 30px; overflow-x: auto; padding-bottom: 20px;">
-                <img src="CEBU WAREHOUSE.jpg" alt="CEBU WAREHOUSE.jpg">
-                <img src="tulalianaa.jpg" alt="tulalianaa.jpg">
-                <img src="SAVEMORE_01.jpg" alt="SAVEMORE_01.jpg">
-                <img src="MATINA OFFICE BLDG.jpg" alt="MATINA OFFICE BLDG.jpg">		
-                <img src="CARMEN OFFICE BLDG (1).jpg" alt="CARMEN OFFICE BLDG (1).jpg">		
-            </div>
+        <div class="gaspar-stack-wrap" id="galleryxx">
+            <article class="gaspar-project-card" data-tone="limestone" style="--card-index: 0;">
+                <div class="gaspar-card-left">
+                    <div class="gaspar-card-tags">
+                        <span class="gaspar-pill">STEEL &amp; PEB</span>
+                        <span class="gaspar-pill">NSCP 2015</span>
+                    </div>
+                    <h3 class="gaspar-card-title">Cebu Warehouse <span>&mdash; Long-Span Industrial</span></h3>
+                    <p class="gaspar-card-desc">Clear-span pre-engineered steel framing, crane girder analysis, and wind-load optimization in MIDAS Gen NX.</p>
+                    <a href="projects.html" class="gaspar-card-link">View Project &rarr;</a>
+                </div>
+                <div class="gaspar-card-media">
+                    <img src="CEBU WAREHOUSE.jpg" alt="Cebu Warehouse Structural Design" loading="lazy">
+                </div>
+            </article>
+
+            <article class="gaspar-project-card" data-tone="ice" style="--card-index: 1;">
+                <div class="gaspar-card-left">
+                    <div class="gaspar-card-tags">
+                        <span class="gaspar-pill">COMMERCIAL</span>
+                        <span class="gaspar-pill">MIDAS GEN NX</span>
+                    </div>
+                    <h3 class="gaspar-card-title">Tulalian Commercial Facility <span>&mdash; Davao del Norte</span></h3>
+                    <p class="gaspar-card-desc">Reinforced concrete and structural steel hybrid framing engineered for seismic Zone 4 performance.</p>
+                    <a href="projects.html" class="gaspar-card-link">View Project &rarr;</a>
+                </div>
+                <div class="gaspar-card-media">
+                    <img src="tulalianaa.jpg" alt="Tulalian Commercial Facility" loading="lazy">
+                </div>
+            </article>
+
+            <article class="gaspar-project-card" data-tone="concrete" style="--card-index: 2;">
+                <div class="gaspar-card-left">
+                    <div class="gaspar-card-tags">
+                        <span class="gaspar-pill">RETAIL &amp; RC</span>
+                        <span class="gaspar-pill">SEISMIC DESIGN</span>
+                    </div>
+                    <h3 class="gaspar-card-title">Savemore Commercial Building <span>&mdash; High-Load Retail</span></h3>
+                    <p class="gaspar-card-desc">Heavy-duty slab framing, mat foundation design, and lateral force-resisting system detailing.</p>
+                    <a href="projects.html" class="gaspar-card-link">View Project &rarr;</a>
+                </div>
+                <div class="gaspar-card-media">
+                    <img src="SAVEMORE_01.jpg" alt="Savemore Commercial Building" loading="lazy">
+                </div>
+            </article>
+
+            <article class="gaspar-project-card" data-tone="navy" style="--card-index: 3;">
+                <div class="gaspar-card-left">
+                    <div class="gaspar-card-tags">
+                        <span class="gaspar-pill">MULTI-STOREY</span>
+                        <span class="gaspar-pill">DAVAO CITY</span>
+                    </div>
+                    <h3 class="gaspar-card-title">Matina Office Building <span>&mdash; Special Moment Frame</span></h3>
+                    <p class="gaspar-card-desc">3D dynamic response spectrum analysis and ductile RC detailing for commercial occupancy.</p>
+                    <a href="projects.html" class="gaspar-card-link">View Project &rarr;</a>
+                </div>
+                <div class="gaspar-card-media">
+                    <img src="MATINA OFFICE BLDG.jpg" alt="Matina Office Building" loading="lazy">
+                </div>
+            </article>
+
+            <article class="gaspar-project-card" data-tone="slate" style="--card-index: 4;">
+                <div class="gaspar-card-left">
+                    <div class="gaspar-card-tags">
+                        <span class="gaspar-pill">OFFICE &amp; BIM</span>
+                        <span class="gaspar-pill">NSCP 2015</span>
+                    </div>
+                    <h3 class="gaspar-card-title">Carmen Office Building <span>&mdash; Structural &amp; Foundation</span></h3>
+                    <p class="gaspar-card-desc">Full structural package from geotechnical foundation sizing to constructible steel-concrete connections.</p>
+                    <a href="projects.html" class="gaspar-card-link">View Project &rarr;</a>
+                </div>
+                <div class="gaspar-card-media">
+                    <img src="CARMEN OFFICE BLDG (1).jpg" alt="Carmen Office Building" loading="lazy">
+                </div>
+            </article>
         </div>
     </section>
 
@@ -903,6 +976,65 @@
 
     <!-- (Testimonials moved above FAQ) -->
 
+    <!-- --- GASPAR DARK-TO-LIGHT EDITORIAL BAND & DISCIPLINE SWITCHER --- -->
+    <section class="gaspar-leadership-band" aria-label="Principal Leadership">
+        <div class="gaspar-leadership-inner">
+            <div class="gaspar-portrait-float gaspar-portrait-left">
+                <img src="Engr_Uhmar.jpg" alt="Engr. Uhmar Vince Aceron, Principal Structural Engineer" loading="lazy">
+                <span>Engr. Uhmar Vince Aceron &middot; Principal</span>
+            </div>
+            <div class="gaspar-statement-center">
+                <span class="eyebrow-mono">Principal-Led Practice</span>
+                <h2>Precision structural engineering built for Philippine seismic reality.</h2>
+                <p>Every calculation, MIDAS Gen NX model, and construction detail is reviewed by our founding engineers from concept to site erection.</p>
+            </div>
+            <div class="gaspar-portrait-float gaspar-portrait-right">
+                <img src="Engr_Pat.jpg" alt="Engr. Patricia Nicole Aquino, Construction Engineer" loading="lazy">
+                <span>Engr. Patricia Nicole Aquino &middot; Construction</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="gaspar-disciplines-band" id="disciplines" aria-label="Engineering Disciplines">
+        <div class="gaspar-disciplines-inner">
+            <div class="gaspar-discipline-preview" id="discipline-preview" aria-live="polite">
+                <span class="gaspar-preview-tag" id="discipline-tag">NSCP 2015 &middot; CODE-COMPLIANT</span>
+                <h3 id="discipline-title">Structural Design</h3>
+                <p id="discipline-desc">Complete reinforced concrete, structural steel, and pre-engineered building systems engineered for constructability and economy.</p>
+                <a href="services.html" class="gaspar-preview-link">Explore Services &rarr;</a>
+            </div>
+            <div class="gaspar-discipline-list" role="tablist" aria-label="Select Engineering Discipline">
+                <button type="button" class="gaspar-discipline-btn is-active" role="tab" aria-selected="true"
+                    data-tag="NSCP 2015 &middot; CODE-COMPLIANT"
+                    data-title="Structural Design"
+                    data-desc="Complete reinforced concrete, structural steel, and pre-engineered building systems engineered for constructability and economy.">Structural Design</button>
+                <button type="button" class="gaspar-discipline-btn" role="tab" aria-selected="false"
+                    data-tag="ZONE 4 &middot; DYNAMIC RESPONSE"
+                    data-title="Seismic Analysis"
+                    data-desc="Response spectrum and time-history seismic evaluations ensuring life-safety and drift control under severe ground motion.">Seismic Analysis</button>
+                <button type="button" class="gaspar-discipline-btn" role="tab" aria-selected="false"
+                    data-tag="STRENGTHENING &middot; ASSESSMENT"
+                    data-title="Retrofitting"
+                    data-desc="Non-destructive structural assessment, capacity upgrading, and seismic retrofit detailing for existing facilities.">Retrofitting</button>
+                <button type="button" class="gaspar-discipline-btn" role="tab" aria-selected="false"
+                    data-tag="INDEPENDENT &middot; THIRD-PARTY"
+                    data-title="Peer Review"
+                    data-desc="Independent structural design audits, value engineering, and constructability verification before permitting.">Peer Review</button>
+                <button type="button" class="gaspar-discipline-btn" role="tab" aria-selected="false"
+                    data-tag="3D FEA &middot; COORDINATION"
+                    data-title="MIDAS &amp; BIM"
+                    data-desc="High-fidelity 3D finite element modeling in MIDAS Gen NX paired with clash-free BIM structural documentation.">MIDAS &amp; BIM</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="gaspar-closing-cta">
+        <div class="gaspar-closing-inner">
+            <span class="eyebrow-mono">Start Your Project</span>
+            <h2>Ready to build with certainty? Reach out.</h2>
+        </div>
+    </section>
+
     <!-- --- ARCHITECTURAL CONTACT SECTION --- -->
     <section id="contact-section" style="padding: var(--spacing-lg) 5%; background: var(--aaes-night-alt);">
         <div style="max-width: 800px; margin: 0 auto; text-align: center;">
@@ -1193,7 +1325,7 @@
             transition: color 0.2s ease, background 0.2s ease;
         }
         #help-popup #close-popup:hover {
-            color: #ffffff;
+            color: #fcfeff;
             background: rgba(255, 255, 255, 0.08);
         }
         #help-popup #open-chat-btn {
@@ -1201,7 +1333,7 @@
             padding: 10px 16px;
             border-radius: 8px;
             border: 1px solid rgba(255, 255, 255, 0.14);
-            background: #ffffff;
+            background: #fcfeff;
             color: #0a0c10;
             font-family: 'Inter', sans-serif;
             font-size: 0.875rem;
@@ -1226,7 +1358,7 @@
                     <span style="width: 6px; height: 6px; border-radius: 50%; background: #22c55e; display: inline-block;"></span>
                     Online
                 </div>
-                <h3 style="margin: 0; font-size: 1rem; font-weight: 600; color: #ffffff; font-family: var(--aaes-font-display); letter-spacing: -0.01em;">Need Structural Advice?</h3>
+                <h3 style="margin: 0; font-size: 1rem; font-weight: 600; color: #fcfeff; font-family: var(--aaes-font-display); letter-spacing: -0.01em;">Need Structural Advice?</h3>
             </div>
         </div>
         <p style="font-size: 0.85rem; line-height: 1.5; color: rgba(255, 255, 255, 0.68); margin: 0 0 14px;">Our engineering assistant is available to discuss your project scope or prepare a quick quote.</p>

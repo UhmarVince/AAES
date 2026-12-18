@@ -13,7 +13,7 @@
 
     function init() {
         // 1. 3D perspective depth on project & showcase cards
-        var cards = document.querySelectorAll('.stat-item, .testimonial-card, .why-item, .reel-spec-item, .gallery-card, #galleryxx img');
+        var cards = document.querySelectorAll('.stat-item, .testimonial-card, .why-item, .reel-spec-item, .gallery-card, .gaspar-project-card');
         for (var j = 0; j < cards.length; j++) {
             (function (card) {
                 card.classList.add('aaes-card-3d');
@@ -105,6 +105,33 @@
 
             for (var s = 0; s < statNumbers.length; s++) {
                 statObserver.observe(statNumbers[s]);
+            }
+        }
+        // 6. Interactive Engineering Disciplines Switcher (Gaspar light band)
+        var discButtons = document.querySelectorAll('.gaspar-discipline-btn');
+        var discTag = document.getElementById('discipline-tag');
+        var discTitle = document.getElementById('discipline-title');
+        var discDesc = document.getElementById('discipline-desc');
+
+        if (discButtons.length && discTag && discTitle && discDesc) {
+            function activateDiscipline(btn) {
+                for (var d = 0; d < discButtons.length; d++) {
+                    discButtons[d].classList.remove('is-active');
+                    discButtons[d].setAttribute('aria-selected', 'false');
+                }
+                btn.classList.add('is-active');
+                btn.setAttribute('aria-selected', 'true');
+                discTag.textContent = btn.getAttribute('data-tag') || '';
+                discTitle.textContent = btn.getAttribute('data-title') || '';
+                discDesc.textContent = btn.getAttribute('data-desc') || '';
+            }
+
+            for (var b = 0; b < discButtons.length; b++) {
+                (function (btn) {
+                    btn.addEventListener('mouseenter', function () { activateDiscipline(btn); });
+                    btn.addEventListener('focus', function () { activateDiscipline(btn); });
+                    btn.addEventListener('click', function () { activateDiscipline(btn); });
+                })(discButtons[b]);
             }
         }
     }
