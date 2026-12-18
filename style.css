@@ -626,31 +626,35 @@ ul {
 
 /* --- INFINITE MARQUEE --- */
 .marquee-container {
-    background: var(--aaes-night-alt);
-    padding: 40px 0;
-    border-top: 1px solid var(--aaes-glass-border);
-    border-bottom: 1px solid var(--aaes-glass-border);
+    background: #0C0E12;
+    padding: 52px 0;
+    border-top: 1px solid rgba(252, 254, 255, 0.08);
+    border-bottom: 1px solid rgba(252, 254, 255, 0.08);
     overflow: hidden;
     white-space: nowrap;
     position: relative;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
 }
 
 .marquee-content {
     display: inline-flex;
-    animation: scroll 40s linear infinite;
+    gap: 28px;
+    animation: scroll 42s linear infinite;
     align-items: center;
 }
 
 .marquee-content img {
-    height: 52px;
-    margin: 0 35px;
-    padding: 8px 16px;
-    background: var(--aaes-offwhite-cool);
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--aaes-offwhite-muted);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    height: 54px;
+    width: auto;
+    margin: 0;
+    padding: 10px 20px;
+    background: rgba(252, 254, 255, 0.94);
+    border-radius: 14px;
+    border: 1px solid rgba(252, 254, 255, 0.16);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     object-fit: contain;
-    opacity: 0.92;
+    opacity: 0.88;
     transition: var(--transition-fast);
 }
 
@@ -1342,9 +1346,9 @@ ul {
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.gaspar-project-card[data-tone="limestone"] { background: #E4E0D8; color: #12151C; }
-.gaspar-project-card[data-tone="ice"]       { background: #DDE6EE; color: #12151C; }
-.gaspar-project-card[data-tone="concrete"]  { background: #DCDCDC; color: #12151C; }
+.gaspar-project-card[data-tone="limestone"] { background: #E4E0D8; color: #FCFEFF; }
+.gaspar-project-card[data-tone="ice"]       { background: #DDE6EE; color: #FCFEFF; }
+.gaspar-project-card[data-tone="concrete"]  { background: #DCDCDC; color: #FCFEFF; }
 .gaspar-project-card[data-tone="navy"]      { background: #13263A; color: #FCFEFF; border-color: rgba(252, 254, 255, 0.14); }
 .gaspar-project-card[data-tone="slate"]     { background: #1A2029; color: #FCFEFF; border-color: rgba(252, 254, 255, 0.14); }
 
@@ -1468,7 +1472,7 @@ ul {
     font-family: var(--aaes-font-mono, monospace);
     font-size: 0.72rem;
     letter-spacing: 0.06em;
-    color: #94A3B8;
+    color: rgba(252, 254, 255, 0.35);
 }
 
 .gaspar-statement-center {
@@ -1487,7 +1491,7 @@ ul {
 }
 
 .gaspar-statement-center p {
-    color: #94A3B8;
+    color: rgba(252, 254, 255, 0.35);
     font-size: 1rem;
     line-height: 1.65;
     max-width: 52ch;
@@ -1507,8 +1511,8 @@ ul {
 
 /* 5. Light Off-White Interactive Discipline Switcher */
 .gaspar-disciplines-band {
-    background: #F3F5F8;
-    color: #12151C;
+    background: #11161F;
+    color: #FCFEFF;
     padding: 90px 5%;
 }
 
@@ -1522,8 +1526,8 @@ ul {
 }
 
 .gaspar-discipline-preview {
-    background: #FCFEFF;
-    border: 1px solid #DCDCDC;
+    background: #13263A;
+    border: 1px solid rgba(252, 254, 255, 0.14);
     border-radius: 16px;
     padding: 30px;
     box-shadow: 0 14px 36px rgba(18, 21, 28, 0.06);
@@ -1534,7 +1538,7 @@ ul {
     font-family: var(--aaes-font-mono, monospace);
     font-size: 0.72rem;
     letter-spacing: 0.08em;
-    color: #475569;
+    color: #869FA8;
     margin-bottom: 12px;
 }
 
@@ -1544,22 +1548,22 @@ ul {
     font-weight: 700;
     letter-spacing: -0.02em;
     margin: 0 0 12px;
-    color: #12151C;
+    color: #FCFEFF;
 }
 
 .gaspar-discipline-preview p {
     font-size: 0.95rem;
     line-height: 1.6;
-    color: #475569;
+    color: #869FA8;
     margin: 0 0 20px;
 }
 
 .gaspar-preview-link {
     font-weight: 600;
     font-size: 0.9rem;
-    color: #12151C;
+    color: #FCFEFF;
     text-decoration: none;
-    border-bottom: 1px solid #12151C;
+    border-bottom: 1px solid rgba(252, 254, 255, 0.45);
     padding-bottom: 2px;
 }
 
@@ -1579,7 +1583,7 @@ ul {
     font-weight: 700;
     letter-spacing: -0.03em;
     line-height: 1.15;
-    color: #94A3B8;
+    color: rgba(252, 254, 255, 0.35);
     cursor: pointer;
     text-align: left;
     transition: color 0.2s ease, transform 0.2s ease;
@@ -1588,7 +1592,7 @@ ul {
 .gaspar-discipline-btn:hover,
 .gaspar-discipline-btn:focus-visible,
 .gaspar-discipline-btn.is-active {
-    color: #12151C;
+    color: #FCFEFF;
     transform: translateX(6px);
     outline: none;
 }
@@ -1640,28 +1644,28 @@ ul {
 }
 
 .testimonial-section {
-    background: #F3F5F8 !important;
-    color: #111318;
+    background: #0C0E12 !important;
+    color: #FCFEFF;
     padding: 88px 5% !important;
 }
 
 .testimonial-section .headings {
-    color: #111318 !important;
+    color: #FCFEFF !important;
 }
 
 .testimonial-section .testimonial-card {
-    background: #FCFEFF;
-    border: 1px solid rgba(17, 19, 24, 0.1);
+    background: #13263A;
+    border: 1px solid rgba(252, 254, 255, 0.14);
     border-radius: 22px !important;
     box-shadow: 0 20px 50px rgba(17, 19, 24, 0.06);
 }
 
 .testimonial-section .testimonial-card p {
-    color: #1F2937 !important;
+    color: rgba(252, 254, 255, 0.85) !important;
 }
 
 .testimonial-section .testimonial-card h4 {
-    color: #111318 !important;
+    color: #FCFEFF !important;
 }
 
 .testimonial-section .company-link {
@@ -1674,38 +1678,38 @@ ul {
 }
 
 .faq-section {
-    background: #EFECE1 !important;
-    color: #111318;
+    background: #11161F !important;
+    color: #FCFEFF;
     padding: 88px 5% !important;
 }
 
 .faq-section .eyebrow-mono {
-    color: #4B5563;
+    color: #869FA8;
 }
 
 .faq-section .headings {
-    color: #111318 !important;
+    color: #FCFEFF !important;
 }
 
 .faq-section .faq-item {
-    background: #FCFEFF !important;
-    border: 1px solid rgba(17, 19, 24, 0.1) !important;
+    background: #13263A !important;
+    border: 1px solid rgba(252, 254, 255, 0.14) !important;
     border-radius: 16px !important;
     box-shadow: 0 8px 24px rgba(17, 19, 24, 0.04);
 }
 
 .faq-section .faq-toggle {
-    color: #111318 !important;
+    color: #FCFEFF !important;
     font-family: var(--aaes-font-display, 'Plus Jakarta Sans', sans-serif);
 }
 
 .faq-section .faq-icon {
-    color: #13263A !important;
+    color: #869FA8 !important;
     font-weight: 700;
 }
 
 .faq-section .faq-content p {
-    color: #334155 !important;
+    color: rgba(252, 254, 255, 0.8) !important;
 }
 
 .why-aaes-section {
@@ -1739,4 +1743,14 @@ ul {
     border: 1px solid rgba(252, 254, 255, 0.12);
     border-radius: 18px;
     padding: 40px 32px;
+}
+/* --- INNER-PAGE CARD STACK EFFECT --- */
+.service-card,
+.gallery-card,
+.blog-card,
+.cert-card,
+.track-dir-column {
+    position: sticky;
+    top: calc(88px + var(--stack-i, 0) * 12px);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
 }
