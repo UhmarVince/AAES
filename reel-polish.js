@@ -144,6 +144,6 @@
 })();
 
 // Assign --stack-i for inner-page sticky card stack effect
-document.querySelectorAll('.service-card, .gallery-card, .blog-card, .cert-card, .track-dir-column').forEach((el, idx) => {
-    el.style.setProperty('--stack-i', Math.min(idx % 6, 5));
+document.querySelectorAll('.gallery > .gallery-card, .services-grid-wrapper > .service-cards-container > .service-card').forEach((el, idx) => {
+    el.style.setProperty('--stack-i', Math.min(idx, 8));
 });

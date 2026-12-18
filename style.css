@@ -648,14 +648,22 @@ ul {
     height: 54px;
     width: auto;
     margin: 0;
-    padding: 10px 20px;
-    background: rgba(252, 254, 255, 0.06);
-    border-radius: 14px;
-    border: 1px solid rgba(252, 254, 255, 0.16);
+    padding: 10px 22px;
+    background: rgba(19, 38, 58, 0.55);
+    border-radius: 999px;
+    border: 1px solid rgba(252, 254, 255, 0.12);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     object-fit: contain;
-    opacity: 0.88;
+    filter: brightness(0) invert(1);
+    opacity: 0.78;
     transition: var(--transition-fast);
+}
+
+.marquee-content img.marquee-logo-opaque {
+    filter: grayscale(1) brightness(1.08) contrast(1.45) invert(1);
+    mix-blend-mode: screen;
+    background: transparent;
+    border-color: rgba(252, 254, 255, 0.10);
 }
 
 .marquee-content img:hover {
@@ -1758,9 +1766,21 @@ ul {
     margin: 0 auto;
 }
 
-.service-card,
-.gallery-card {
+.gallery > .gallery-card,
+.services-grid-wrapper > .service-cards-container > .service-card {
     position: sticky;
-    top: calc(88px + var(--stack-i, 0) * 12px);
+    top: calc(88px + var(--stack-i, 0) * 10px);
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+#certifications .service-cards-container {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+}
+
+#certifications .cert-card {
+    position: relative;
+    top: auto;
 }
