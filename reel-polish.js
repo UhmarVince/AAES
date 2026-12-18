@@ -12,8 +12,8 @@
     }
 
     function init() {
-        // 1. 3D perspective depth on project & showcase cards
-        var cards = document.querySelectorAll('.stat-item, .testimonial-card, .why-item, .reel-spec-item, .gallery-card, .gaspar-project-card');
+        // 1. 3D perspective depth on project & showcase cards across all pages
+        var cards = document.querySelectorAll('.stat-item, .testimonial-card, .why-item, .reel-spec-item, .gallery-card, .gaspar-project-card, .service-card, .blog-card, .career-card, .cert-card, .about-card, .pillar-card, .value-card, .project-card, .info-card');
         for (var j = 0; j < cards.length; j++) {
             (function (card) {
                 card.classList.add('aaes-card-3d');
