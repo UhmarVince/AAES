@@ -649,7 +649,7 @@ ul {
     width: auto;
     margin: 0;
     padding: 10px 20px;
-    background: rgba(252, 254, 255, 0.94);
+    background: rgba(252, 254, 255, 0.06);
     border-radius: 14px;
     border: 1px solid rgba(252, 254, 255, 0.16);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
@@ -1346,9 +1346,9 @@ ul {
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.gaspar-project-card[data-tone="limestone"] { background: #E4E0D8; color: #FCFEFF; }
-.gaspar-project-card[data-tone="ice"]       { background: #DDE6EE; color: #FCFEFF; }
-.gaspar-project-card[data-tone="concrete"]  { background: #DCDCDC; color: #FCFEFF; }
+.gaspar-project-card[data-tone="limestone"] { background: #13263A; color: #FCFEFF; border-color: rgba(252, 254, 255, 0.12); }
+.gaspar-project-card[data-tone="ice"]       { background: #1A2029; color: #FCFEFF; border-color: rgba(252, 254, 255, 0.12); }
+.gaspar-project-card[data-tone="concrete"]  { background: #11161F; color: #FCFEFF; border-color: rgba(252, 254, 255, 0.12); }
 .gaspar-project-card[data-tone="navy"]      { background: #13263A; color: #FCFEFF; border-color: rgba(252, 254, 255, 0.14); }
 .gaspar-project-card[data-tone="slate"]     { background: #1A2029; color: #FCFEFF; border-color: rgba(252, 254, 255, 0.14); }
 
@@ -1472,7 +1472,7 @@ ul {
     font-family: var(--aaes-font-mono, monospace);
     font-size: 0.72rem;
     letter-spacing: 0.06em;
-    color: rgba(252, 254, 255, 0.35);
+    color: rgba(252, 254, 255, 0.80);
 }
 
 .gaspar-statement-center {
@@ -1491,7 +1491,7 @@ ul {
 }
 
 .gaspar-statement-center p {
-    color: rgba(252, 254, 255, 0.35);
+    color: rgba(252, 254, 255, 0.80);
     font-size: 1rem;
     line-height: 1.65;
     max-width: 52ch;
@@ -1583,7 +1583,7 @@ ul {
     font-weight: 700;
     letter-spacing: -0.03em;
     line-height: 1.15;
-    color: rgba(252, 254, 255, 0.35);
+    color: rgba(252, 254, 255, 0.80);
     cursor: pointer;
     text-align: left;
     transition: color 0.2s ease, transform 0.2s ease;
@@ -1669,7 +1669,7 @@ ul {
 }
 
 .testimonial-section .company-link {
-    color: #13263A;
+    color: #869FA8;
     font-weight: 600;
 }
 
@@ -1745,11 +1745,21 @@ ul {
     padding: 40px 32px;
 }
 /* --- INNER-PAGE CARD STACK EFFECT --- */
+.marquee-container:hover .marquee-content {
+    animation-play-state: paused;
+}
+
+.gallery,
+.service-cards-container {
+    display: flex !important;
+    flex-direction: column;
+    gap: 28px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
 .service-card,
-.gallery-card,
-.blog-card,
-.cert-card,
-.track-dir-column {
+.gallery-card {
     position: sticky;
     top: calc(88px + var(--stack-i, 0) * 12px);
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
